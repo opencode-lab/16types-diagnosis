@@ -21,7 +21,7 @@
 
 公開ページはこちらです。
 
-https://tttryuhei.github.io/16types-diagnosis/
+https://opencode-lab.github.io/16types-diagnosis/
 
 ## ローカルで動かす
 
@@ -52,6 +52,6 @@ MIT License — [LICENSE](LICENSE) をご覧ください。
 
 A web app that diagnoses one of 16 personality types from quiz answers. Answer 32 questions (4 axes × 8, 5-point scale) and see your type with an explanation, strengths, watch-outs, suitable environments, and a 4-axis balance.
 
-- Try it: https://tttryuhei.github.io/16types-diagnosis/
+- Try it: https://opencode-lab.github.io/16types-diagnosis/
 - Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
 - License: MIT
