@@ -1,6 +1,14 @@
 <!doctype html>
 <html lang="ja">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1S7NQXXBY1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-1S7NQXXBY1');
+</script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
@@ -204,19 +212,27 @@ border-radius: var(--radius);
 padding: 20px 22px;
 }
 .axis-card h3 { margin: 0 0 12px; font-size: 1rem;}
-.axis-poles { display: flex; align-items: stretch; gap: 10px;}
-.pole { flex: 1; background: var(--surface-2); border-radius: 14px; padding: 10px 14px;}
+.axis-poles { display: grid; gap: 10px;}
+.pole {
+display: flex; align-items: baseline; gap: 12px;
+background: var(--surface-2); border-radius: 14px; padding: 12px 16px;
+}
 .letter {
+flex: none; min-width: 1.1em; text-align: center;
 font-family: "Sora", sans-serif;
 font-weight: 800;
-font-size: 1.3rem;
+font-size: 1.45rem;
+line-height: 1.3;
 color: var(--accent);
-margin-right: 6px;
 }
-.pname { font-weight: 900; font-family: "Sora", sans-serif;}
-.pjp { font-weight: 700; font-size: 0.85rem; color: var(--muted); margin-left: 6px;}
-.pole p { margin: 2px 0 0; font-size: 0.85rem; color: var(--muted); line-height: 1.55;}
-.axis-vs { align-self: center; color: var(--muted); font-weight: 900; font-size: 0.8rem;}
+.pole-main { flex: 1; min-width: 0; line-height: 1.6;}
+.pjp { font-weight: 900; font-size: 1rem; margin-right: 8px; white-space: nowrap;}
+.pname {
+font-weight: 700; font-family: "Sora", sans-serif;
+font-size: 0.8rem; color: var(--muted); margin-right: 8px;
+}
+.pdash { color: var(--muted); margin-right: 8px;}
+.pdesc { font-size: 0.95rem;}
 
 .group-block { margin-top: 30px;}
 .group-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 14px;}
@@ -509,6 +525,12 @@ border-radius: 10px; background: var(--surface);
 .compat-item .cname { font-weight: 900; font-size: 0.95rem; line-height: 1.4;}
 .compat-item .cname small { font-family: "Sora", sans-serif; color: var(--muted); font-weight: 700; margin-left: 4px;}
 .compat-item .creason { font-size: 0.86rem; color: var(--muted); line-height: 1.55; margin-top: 2px;}
+.compat-item.has-pair { flex-wrap: wrap;}
+.compat-item img.compat-pair {
+width: 100%; height: auto; aspect-ratio: 16 / 9;
+object-fit: cover; object-position: center;
+border-radius: 12px; margin-top: 2px;
+}
 
 /* ---------- checker ---------- */
 .checker-card {
@@ -973,7 +995,7 @@ var QUESTIONS = [
 { text: "急に空いた休みの日、とりあえず外に出てみたくなる。", loads: [["EI", 1], ["JP", -1]] },
 { text: "物語の結末が予想通りだと、少し物足りなく感じる。", loads: [["FT", -1], ["JP", -1]] },
 { text: "新しい趣味を始めるとき、道具や本をまず揃えたくなる。", loads: [["JP", 1], ["CS", 1]] },
-{ text: "初めての場所に行くと、知らない道をあえて歩いてみたくなる。", loads: [["EI", 1], ["CS", 1]] },
+{ text: "目的地にまっすぐ行くより寄り道しながら行きたい。", loads: [["EI", 1], ["CS", 1]] },
 { text: "新しいゲームやアプリが出ると、まず仕組みを確かめたくなる。", loads: [["FT", -1], ["CS", 1]] },
 { text: "一人で映画を見ていると、登場人物の気持ちに深く入り込んでしまう。", loads: [["EI", -1], ["FT", 1]] },
 { text: "一人で過ごす休みの日は、前もって何をするか決めておきたい。", loads: [["EI", -1], ["JP", 1]] },
@@ -1070,15 +1092,15 @@ AXES.forEach(function (a) {
 var card = el("div", "axis-card");
 card.appendChild(el("h3", null, a.title));
 var poles = el("div", "axis-poles");
-[a.first, a.second].forEach(function (p, idx) {
-if (idx === 1) poles.appendChild(el("span", "axis-vs", "vs"));
+[a.first, a.second].forEach(function (p) {
 var pole = el("div", "pole");
-var head = el("div");
-head.appendChild(el("span", "letter", p[0]));
-head.appendChild(el("span", "pname", p[1]));
-head.appendChild(el("span", "pjp", p[2]));
-pole.appendChild(head);
-pole.appendChild(el("p", null, p[3]));
+pole.appendChild(el("span", "letter", p[0]));
+var main = el("div", "pole-main");
+main.appendChild(el("span", "pjp", p[2]));
+main.appendChild(el("span", "pname", p[1]));
+main.appendChild(el("span", "pdash", "—"));
+main.appendChild(el("span", "pdesc", p[3]));
+pole.appendChild(main);
 poles.appendChild(pole);
 });
 card.appendChild(poles);
@@ -1314,10 +1336,10 @@ code += scores[a.key] >= 0 ? a.first[0] : a.second[0];
 });
 return { code: code, percents: percents, scores: scores };
 }
-function renderCompat(boxId, items) {
+function renderCompat(boxId, items, pair) {
 var box = $(boxId);
 box.innerHTML = "";
-items.forEach(function (it) {
+items.forEach(function (it, idx) {
 var t = TYPES[it.code];
 var row = el("div", "compat-item");
 row.appendChild(charImg(it.code, ""));
@@ -1327,6 +1349,15 @@ var small = body.querySelector(".cname");
 small.appendChild(el("small", null, it.code + " / " + t.en));
 body.appendChild(el("div", "creason", it.reason));
 row.appendChild(body);
+if (idx === 0 && pair) {
+row.classList.add("has-pair");
+var banner = document.createElement("img");
+banner.src = pair.src;
+banner.alt = pair.alt;
+banner.className = "compat-pair";
+banner.onerror = function () { this.style.display = "none"; };
+row.appendChild(banner);
+}
 box.appendChild(row);
 });
 }
@@ -1411,8 +1442,16 @@ note.hidden = true;
 
 /* compatibility */
 var comp = compatLists(r.code);
-renderCompat("compat-good", comp.good);
-renderCompat("compat-bad", comp.bad);
+var pairGood = {
+src: "assets/pairs/" + r.code.toLowerCase() + "-good.png",
+alt: r.code + "と" + comp.good[0].code + "が仲良く盛り上がっているイメージ"
+};
+var pairBad = {
+src: "assets/pairs/" + r.code.toLowerCase() + "-bad.png",
+alt: r.code + "と" + comp.bad[0].code + "のペースが合わずすれ違っているイメージ"
+};
+renderCompat("compat-good", comp.good, pairGood);
+renderCompat("compat-bad", comp.bad, pairBad);
 
 /* checker */
 var sel = $("checker-select");
