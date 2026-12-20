@@ -1,0 +1,1107 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>16タイプ診断</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Sora:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap"
+rel="stylesheet"
+/>
+<style>
+:root {
+color-scheme: light dark;
+--bg: #eef0f7;
+--bg-soft: #e3e6f3;
+--surface: #ffffff;
+--surface-2: #f5f6fb;
+--ink: #191c2e;
+--muted: #565c75;
+--line: #d9dcea;
+--accent: #4f46c8;
+--accent-ink: #ffffff;
+--accent-soft: #e8e6fb;
+--ba: #a8660a;
+--ba-bg: #f9eed8;
+--bs: #256fae;
+--bs-bg: #e1eef9;
+--qa: #6d4fc4;
+--qa-bg: #efe9fb;
+--qs: #14795c;
+--qs-bg: #e0f3ea;
+--shadow: 0 18px 44px rgba(25, 28, 46, 0.12);
+--radius: 20px;
+}
+@media (prefers-color-scheme: dark) {
+:root {
+--bg: #10121e;
+--bg-soft: #171a2b;
+--surface: #1b1e2f;
+--surface-2: #22263c;
+--ink: #eceef8;
+--muted: #a8adc6;
+--line: #30354f;
+--accent: #8b83f0;
+--accent-ink: #14122b;
+--accent-soft: #2b2852;
+--ba: #f0b45c;
+--ba-bg: #3d2f16;
+--bs: #7cbbe8;
+--bs-bg: #1b3049;
+--qa: #b79df2;
+--qa-bg: #2c2447;
+--qs: #5fd3ae;
+--qs-bg: #17382e;
+--shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+}
+}
+* { box-sizing: border-box;}
+html { scroll-behavior: smooth;}
+body {
+margin: 0;
+background:
+radial-gradient(720px 420px at 88% -80px, var(--accent-soft), transparent 65%),
+radial-gradient(560px 380px at -120px 340px, var(--qs-bg), transparent 65%),
+var(--bg);
+color: var(--ink);
+font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
+line-height: 1.7;
+padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+}
+button { font: inherit; cursor: pointer; min-height: 2.25rem;}
+button:focus-visible, a:focus-visible {
+outline: 3px solid var(--accent);
+outline-offset: 2px;
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px 72px;}
+[hidden] { display: none!important;}
+
+/* ---------- hero ---------- */
+.hero {
+display: grid;
+grid-template-columns: 1.05fr 0.95fr;
+gap: 44px;
+align-items: center;
+padding: 52px 0 40px;
+}
+.badge {
+display: inline-block;
+background: var(--surface);
+border: 1px solid var(--line);
+border-radius: 999px;
+padding: 4px 14px;
+font-size: 0.85rem;
+font-weight: 700;
+color: var(--accent);
+}
+h1 {
+font-family: "Shippori Mincho B1", serif;
+font-weight: 800;
+font-size: clamp(2rem, 5.2vw, 3.3rem);
+line-height: 1.32;
+margin: 18px 0 16px;
+letter-spacing: 0.01em;
+}
+h1 .hl { color: var(--accent);}
+.lead { color: var(--muted); font-size: 1.05rem; margin: 0 0 24px; max-width: 34em;}
+.lead strong { color: var(--ink);}
+.meta-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px;}
+.meta-chips span {
+background: var(--surface-2);
+border: 1px solid var(--line);
+border-radius: 999px;
+padding: 4px 14px;
+font-size: 0.88rem;
+font-weight: 700;
+}
+.btn-primary {
+background: var(--accent);
+color: var(--accent-ink);
+border: none;
+border-radius: 999px;
+padding: 16px 42px;
+font-size: 1.1rem;
+font-weight: 900;
+letter-spacing: 0.04em;
+box-shadow: var(--shadow);
+transition: transform 0.15s ease, filter 0.15s ease;
+}
+.btn-primary:hover { filter: brightness(1.08); transform: translateY(-2px);}
+.btn-ghost {
+background: var(--surface);
+color: var(--ink);
+border: 1px solid var(--line);
+border-radius: 999px;
+padding: 13px 30px;
+font-weight: 700;
+transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.btn-ghost:hover { border-color: var(--accent); transform: translateY(-2px);}
+.fine-print { color: var(--muted); font-size: 0.82rem; margin-top: 18px;}
+
+.tile-board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;}
+.tile {
+border: 1px solid transparent;
+border-radius: 16px;
+padding: 16px 6px 12px;
+text-align: center;
+transition: transform 0.15s ease;
+min-height: 84px;
+}
+.tile:hover { transform: translateY(-3px) rotate(-0.6deg);}
+.tile > .code {
+font-family: "Sora", sans-serif;
+font-weight: 800;
+font-size: clamp(0.95rem, 2.4vw, 1.25rem);
+letter-spacing: 0.06em;
+display: block;
+line-height: 1.25;
+}
+.tile > .tname { font-size: 0.72rem; font-weight: 700; display: block; margin-top: 3px; line-height: 1.4;}
+.g-ba { background: var(--ba-bg); color: var(--ba);}
+.g-bs { background: var(--bs-bg); color: var(--bs);}
+.g-qa { background: var(--qa-bg); color: var(--qa);}
+.g-qs { background: var(--qs-bg); color: var(--qs);}
+.tile-caption { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 12px;}
+
+/* ---------- sections ---------- */
+section.block { margin-top: 56px;}
+h2 {
+font-family: "Shippori Mincho B1", serif;
+font-size: clamp(1.4rem, 3.4vw, 1.9rem);
+margin: 0 0 8px;
+line-height: 1.4;
+}
+.section-lead { color: var(--muted); margin: 0 0 24px;}
+
+.axes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;}
+.axis-card {
+background: var(--surface);
+border: 1px solid var(--line);
+border-radius: var(--radius);
+padding: 20px 22px;
+}
+.axis-card h3 { margin: 0 0 12px; font-size: 1rem;}
+.axis-poles { display: flex; align-items: stretch; gap: 10px;}
+.pole { flex: 1; background: var(--surface-2); border-radius: 14px; padding: 10px 14px;}
+.letter {
+font-family: "Sora", sans-serif;
+font-weight: 800;
+font-size: 1.3rem;
+color: var(--accent);
+margin-right: 6px;
+}
+.pname { font-weight: 900; font-family: "Sora", sans-serif;}
+.pjp { font-weight: 700; font-size: 0.85rem; color: var(--muted); margin-left: 6px;}
+.pole p { margin: 2px 0 0; font-size: 0.85rem; color: var(--muted); line-height: 1.55;}
+.axis-vs { align-self: center; color: var(--muted); font-weight: 900; font-size: 0.8rem;}
+
+.group-block { margin-top: 30px;}
+.group-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 14px;}
+.group-head h3 { margin: 0; font-size: 1.15rem;}
+.gdesc { color: var(--muted); font-size: 0.9rem;}
+.group-dot { width: 12px; height: 12px; border-radius: 4px; align-self: center; flex: none;}
+.dot-ba { background: var(--ba);}.dot-bs { background: var(--bs);}
+.dot-qa { background: var(--qa);}.dot-qs { background: var(--qs);}
+.type-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;}
+.type-card {
+text-align: left;
+border: 1px solid var(--line);
+background: var(--surface);
+border-radius: var(--radius);
+padding: 18px;
+color: var(--ink);
+transition: transform 0.15s ease, border-color 0.15s ease;
+position: relative;
+}
+.type-card:hover { transform: translateY(-3px);}
+.type-card > .code {
+font-family: "Sora", sans-serif;
+font-weight: 800;
+font-size: 1.35rem;
+letter-spacing: 0.05em;
+line-height: 1.2;
+}
+.type-card > .tname { font-weight: 900; margin: 4px 0 0;}
+.ten {
+font-family: "Sora", sans-serif;
+font-size: 0.78rem;
+font-weight: 700;
+letter-spacing: 0.03em;
+color: var(--muted);
+margin: 1px 0 6px;
+}
+.type-card > .catch { color: var(--muted); font-size: 0.86rem; line-height: 1.6; margin: 0;}
+.type-card.is-mine { border: 2px solid var(--accent);}
+.mine-tag {
+position: absolute; top: -11px; right: 14px;
+background: var(--accent); color: var(--accent-ink);
+font-size: 0.72rem; font-weight: 900;
+border-radius: 999px; padding: 2px 10px;
+}
+.c-ba > .code { color: var(--ba);}.c-bs > .code { color: var(--bs);}
+.c-qa > .code { color: var(--qa);}.c-qs > .code { color: var(--qs);}
+
+/* ---------- quiz ---------- */
+.quiz-shell { max-width: 680px; margin: 0 auto; padding-top: 40px;}
+.quiz-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;}
+.quiz-count { font-weight: 900; font-family: "Sora", sans-serif; letter-spacing: 0.05em;}
+.quiz-count small { color: var(--muted); font-weight: 600;}
+.btn-text {
+background: none; border: none; color: var(--muted);
+font-weight: 700; padding: 6px 10px; border-radius: 10px;
+}
+.btn-text:hover { color: var(--ink);}
+.progress-track {
+height: 10px; background: var(--bg-soft);
+border-radius: 999px; overflow: hidden; margin-bottom: 30px;
+}
+.progress-fill {
+height: 100%; width: 0%;
+background: linear-gradient(90deg, var(--qs), var(--accent));
+border-radius: 999px;
+transition: width 0.35s ease;
+}
+.q-card {
+background: var(--surface);
+border: 1px solid var(--line);
+border-radius: 26px;
+box-shadow: var(--shadow);
+padding: 44px 36px 36px;
+text-align: center;
+}
+.q-card.swap { animation: qin 0.28s ease;}
+@keyframes qin {
+from { opacity: 0; transform: translateX(18px);}
+to { opacity: 1; transform: none;}
+}
+.q-text {
+font-family: "Shippori Mincho B1", serif;
+font-weight: 700;
+font-size: clamp(1.25rem, 4.4vw, 1.65rem);
+line-height: 1.65;
+margin: 0 0 38px;
+min-height: 3.3em;
+display: flex; align-items: center; justify-content: center;
+}
+.scale { display: flex; justify-content: center; align-items: center; gap: clamp(8px, 3vw, 22px);}
+.scale-btn {
+border-radius: 50%;
+border: 2.5px solid var(--line);
+background: var(--surface-2);
+padding: 0;
+flex: none;
+transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+position: relative;
+}
+.scale-btn:hover { transform: scale(1.12);}
+.scale-btn.s2 { width: 62px; height: 62px; border-color: var(--accent);}
+.scale-btn.s1 { width: 50px; height: 50px; border-color: var(--accent); opacity: 0.75;}
+.scale-btn.s0 { width: 40px; height: 40px;}
+.scale-btn.sm1 { width: 50px; height: 50px; border-color: var(--ba); opacity: 0.8;}
+.scale-btn.sm2 { width: 62px; height: 62px; border-color: var(--ba);}
+.scale-btn.selected-pos { background: var(--accent); opacity: 1; transform: scale(1.12);}
+.scale-btn.selected-neg { background: var(--ba); opacity: 1; transform: scale(1.12);}
+.scale-btn.selected-mid { background: var(--muted); border-color: var(--muted); transform: scale(1.12);}
+.scale-labels {
+display: flex; justify-content: space-between;
+max-width: 460px; margin: 16px auto 0;
+font-size: 0.88rem; font-weight: 700;
+}
+.l-pos { color: var(--accent);}
+.l-neg { color: var(--ba);}
+.quiz-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 22px;}
+.quiz-hint { color: var(--muted); font-size: 0.82rem;}
+
+/* ---------- result ---------- */
+.result-shell { max-width: 760px; margin: 0 auto; padding-top: 44px;}
+.result-hero {
+border-radius: 28px;
+padding: 46px 36px 40px;
+text-align: center;
+box-shadow: var(--shadow);
+border: 1px solid var(--line);
+}
+.result-eyebrow { font-weight: 900; letter-spacing: 0.14em; font-size: 0.85rem;}
+.result-code {
+font-family: "Sora", sans-serif;
+font-weight: 800;
+font-size: clamp(3.4rem, 13vw, 5.6rem);
+letter-spacing: 0.08em;
+line-height: 1.1;
+margin: 8px 0 2px;
+}
+.result-name {
+font-family: "Shippori Mincho B1", serif;
+font-weight: 800;
+font-size: clamp(1.4rem, 5vw, 2rem);
+margin: 0;
+color: var(--ink);
+}
+.result-en {
+font-family: "Sora", sans-serif;
+font-weight: 700;
+letter-spacing: 0.06em;
+margin: 2px 0 8px;
+opacity: 0.85;
+}
+.result-catch { margin: 0; font-weight: 700;}
+.result-group { margin-top: 16px;}
+.result-group span {
+background: var(--surface); border: 1px solid var(--line);
+border-radius: 999px; padding: 4px 16px; font-size: 0.88rem; font-weight: 900;
+color: var(--ink);
+}
+.result-desc {
+background: var(--surface);
+border: 1px solid var(--line);
+border-radius: var(--radius);
+padding: 28px 30px;
+margin-top: 18px;
+}
+.result-desc p { margin: 0;}
+.result-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px;}
+.mini-card {
+background: var(--surface);
+border: 1px solid var(--line);
+border-radius: var(--radius);
+padding: 22px 24px;
+}
+.mini-card h3 { margin: 0 0 10px; font-size: 1rem;}
+.mini-card ul { margin: 0; padding-left: 1.2em;}
+.mini-card li { margin: 4px 0;}
+.mini-card p { margin: 0;}
+.bars-card {
+background: var(--surface);
+border: 1px solid var(--line);
+border-radius: var(--radius);
+padding: 26px 30px;
+margin-top: 14px;
+}
+.bars-card h3 { margin: 0 0 18px; font-size: 1rem;}
+.bar-row { margin-bottom: 20px;}
+.bar-row:last-child { margin-bottom: 0;}
+.bar-labels { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.92rem; margin-bottom: 6px;}
+.pct { font-family: "Sora", sans-serif;}
+.dim { color: var(--muted); font-weight: 500;}
+.bar-track { height: 14px; background: var(--bg-soft); border-radius: 999px; position: relative; overflow: hidden;}
+.bar-fill {
+position: absolute; top: 0; bottom: 0;
+background: var(--accent);
+border-radius: 999px;
+transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1), left 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bar-note { color: var(--muted); font-size: 0.88rem; margin: 16px 0 0;}
+.result-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 30px;}
+
+/* ---------- modal / toast ---------- */
+.modal-backdrop {
+position: fixed; inset: 0;
+background: rgba(12, 13, 24, 0.55);
+display: flex; align-items: flex-end; justify-content: center;
+z-index: 50;
+padding: 0;
+}
+.modal {
+background: var(--surface);
+color: var(--ink);
+width: 100%; max-width: 620px; max-height: 88vh;
+overflow-y: auto;
+border-radius: 26px 26px 0 0;
+padding: 30px 30px calc(30px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+animation: sheet 0.25s ease;
+}
+@keyframes sheet { from { transform: translateY(30px); opacity: 0;} to { transform: none; opacity: 1;}}
+@media (min-width: 720px) {
+.modal-backdrop { align-items: center; padding: 24px;}
+.modal { border-radius: 26px; padding-bottom: 30px;}
+}
+.modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;}
+#modal-code { font-family: "Sora", sans-serif; font-weight: 800; font-size: 2.4rem; letter-spacing: 0.06em; line-height: 1.1;}
+#modal-name { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 1.3rem; margin: 2px 0 0;}
+#modal-en { font-family: "Sora", sans-serif; font-weight: 700; color: var(--muted); margin: 0 0 2px;}
+#modal-catch { color: var(--muted); font-weight: 700; margin: 0 0 16px;}
+.modal h4 { margin: 20px 0 6px; font-size: 0.95rem;}
+.modal ul { margin: 0; padding-left: 1.2em;}
+.modal p { margin: 0;}
+.btn-close {
+flex: none; width: 40px; height: 40px; border-radius: 50%;
+border: 1px solid var(--line); background: var(--surface-2);
+font-size: 1.05rem; line-height: 1; color: var(--ink);
+}
+.toast {
+position: fixed; left: 50%; transform: translateX(-50%) translateY(20px);
+bottom: calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+background: var(--ink); color: var(--bg);
+border-radius: 999px; padding: 12px 26px;
+font-weight: 700; font-size: 0.92rem;
+opacity: 0; pointer-events: none;
+transition: opacity 0.25s ease, transform 0.25s ease;
+z-index: 60; max-width: calc(100vw - 40px); text-align: center;
+}
+.toast.show { opacity: 1; transform: translateX(-50%);}
+
+footer { margin-top: 72px; color: var(--muted); font-size: 0.85rem; text-align: center;}
+
+@media (max-width: 860px) {
+.hero { grid-template-columns: 1fr; gap: 34px; padding-top: 36px;}
+.type-grid { grid-template-columns: repeat(2, 1fr);}
+.axes { grid-template-columns: 1fr;}
+}
+@media (max-width: 560px) {
+.wrap { padding: 0 16px 56px;}
+.tile-board { gap: 8px;}
+.tile { min-height: 74px; padding: 13px 2px 10px; border-radius: 13px;}
+.tile > .tname { font-size: 0.64rem;}
+.q-card { padding: 34px 20px 30px;}
+.scale-btn.s2, .scale-btn.sm2 { width: 54px; height: 54px;}
+.scale-btn.s1, .scale-btn.sm1 { width: 44px; height: 44px;}
+.scale-btn.s0 { width: 38px; height: 38px;}
+.result-cols { grid-template-columns: 1fr;}
+.result-hero { padding: 38px 20px 32px;}
+.bars-card, .result-desc { padding: 22px 20px;}
+.btn-primary { width: 100%;}
+.result-actions > .btn-primary, .result-actions > .btn-ghost { width: 100%;}
+}
+@media (prefers-reduced-motion: reduce) {
+*, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important;}
+html { scroll-behavior: auto;}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+<!-- ======== start ======== -->
+<div id="screen-start">
+<div class="hero">
+<div>
+<span class="badge">32の質問でわかる性格タイプ診断</span>
+<h1>あなたのタイプは、<br /><span class="hl">16のうち</span>どれ？</h1>
+<p class="lead">
+<strong>陽キャ／隠キャ</strong>、<strong>文系／理系</strong>、<strong>計画的／突発的</strong>、<strong>指示出し／指示受け</strong>。
+日常の場面を思い浮かべながら直感で答えていくと、4つの軸からあなたの傾向を読み取り、16タイプのうち最も近いものを診断します。
+</p>
+<div class="meta-chips">
+<span>全32問</span><span>約3分</span><span>登録不要</span>
+</div>
+<button class="btn-primary" id="btn-start" type="button">診断をはじめる</button>
+<p class="fine-print">
+※ 本診断はエンターテインメント目的のオリジナル診断です。結果は自己理解のヒントとしてお楽しみください。
+</p>
+</div>
+<div>
+<div class="tile-board" id="tile-board" aria-label="16タイプ一覧"></div>
+<p class="tile-caption">タイルをタップすると、各タイプの説明が見られます</p>
+</div>
+</div>
+
+<section class="block" aria-labelledby="axes-title">
+<h2 id="axes-title">4つの軸で見ていきます</h2>
+<p class="section-lead">それぞれの軸でどちら寄りかによって、4文字のタイプコードが決まります。どちらが良い・悪いというものではありません。</p>
+<div class="axes" id="axes"></div>
+</section>
+</div>
+
+<!-- ======== quiz ======== -->
+<div id="screen-quiz" hidden>
+<div class="quiz-shell">
+<div class="quiz-top">
+<div class="quiz-count"><span id="q-now">1</span> <small>/ 32</small></div>
+<button class="btn-text" id="btn-quit" type="button">中断してトップへ</button>
+</div>
+<div class="progress-track" role="progressbar" aria-label="診断の進み具合" aria-valuemin="0" aria-valuemax="32" aria-valuenow="0" id="progress">
+<div class="progress-fill" id="progress-fill"></div>
+</div>
+<div class="q-card" id="q-card">
+<p class="q-text" id="q-text" aria-live="polite"></p>
+<div class="scale" id="scale" role="group" aria-label="回答を選んでください"></div>
+<div class="scale-labels">
+<span class="l-pos">そう思う</span>
+<span class="l-neg">そう思わない</span>
+</div>
+</div>
+<div class="quiz-nav">
+<button class="btn-text" id="btn-back" type="button">← 前の質問へ</button>
+<span class="quiz-hint">深く考えず、普段の自分に近い方を</span>
+</div>
+</div>
+</div>
+
+<!-- ======== result ======== -->
+<div id="screen-result" hidden>
+<div class="result-shell">
+<div class="result-hero" id="result-hero">
+<div class="result-eyebrow">あなたのタイプは</div>
+<div class="result-code" id="result-code" tabindex="-1">BAPD</div>
+<p class="result-name" id="result-name"></p>
+<p class="result-en" id="result-en"></p>
+<p class="result-catch" id="result-catch"></p>
+<div class="result-group"><span id="result-group"></span></div>
+</div>
+
+<div class="result-desc"><p id="result-desc"></p></div>
+
+<div class="result-cols">
+<div class="mini-card">
+<h3>強み</h3>
+<ul id="result-strengths"></ul>
+</div>
+<div class="mini-card">
+<h3>気をつけたいところ</h3>
+<ul id="result-watch"></ul>
+</div>
+</div>
+
+<div class="mini-card" style="margin-top:14px">
+<h3>力を発揮しやすい環境</h3>
+<p id="result-env"></p>
+</div>
+
+<div class="bars-card">
+<h3>4つの軸のバランス</h3>
+<div id="result-bars"></div>
+<p class="bar-note" id="result-note" hidden></p>
+</div>
+
+<div class="result-actions">
+<button class="btn-primary" id="btn-copy" type="button">結果をコピーする</button>
+<button class="btn-ghost" id="btn-retry" type="button">もう一度診断する</button>
+</div>
+</div>
+</div>
+
+<!-- ======== all types ======== -->
+<section class="block" id="types-section" aria-labelledby="types-title">
+<h2 id="types-title">16タイプ一覧</h2>
+<p class="section-lead">気になるタイプをタップすると、詳しい説明が見られます。</p>
+<div id="type-groups"></div>
+</section>
+
+<footer id="page-footer">
+<p>16タイプ診断 — 結果は自己理解のヒントとしてお楽しみください。</p>
+</footer>
+</main>
+
+<div class="modal-backdrop" id="modal-backdrop" hidden>
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-code">
+<div class="modal-head">
+<div>
+<div class="code" id="modal-code"></div>
+<p class="tname" id="modal-name"></p>
+<p id="modal-en"></p>
+<p class="catch" id="modal-catch"></p>
+</div>
+<button class="btn-close" id="btn-modal-close" type="button" aria-label="閉じる">✕</button>
+</div>
+<p id="modal-desc"></p>
+<h4>強み</h4>
+<ul id="modal-strengths"></ul>
+<h4>気をつけたいところ</h4>
+<ul id="modal-watch"></ul>
+<h4>力を発揮しやすい環境</h4>
+<p id="modal-env"></p>
+</div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+
+/* ================= data =================
+   軸1 B Bright（陽キャ） / Q Quiet（隠キャ）
+   軸2 A Arts（文系）     / S Science（理系）
+   軸3 P Planner（計画的）/ I Improviser（突発的）
+   軸4 D Director（指示出し）/ E Executor（指示受け）
+*/
+var GROUPS = {
+ba: { label: "陽キャ × 文系", desc: "Bright Arts — 人と物語で場を温める" },
+bs: { label: "陽キャ × 理系", desc: "Bright Science — 明るく、合理的に動く" },
+qa: { label: "隠キャ × 文系", desc: "Quiet Arts — 静かな世界で言葉と物語を育てる" },
+qs: { label: "隠キャ × 理系", desc: "Quiet Science — 静かに仕組みを極める" }
+};
+
+var TYPES = {
+BAPD: { group: "ba", name: "文化祭の実行委員長", en: "The Festival Director", catch: "みんなを巻き込んで、計画通りに盛り上げる",
+desc: "明るく社交的で、言葉や物語の力で人を動かすのが得意なタイプ。イベントや集まりでは自然と中心にいて、段取りを組んで役割を振り、全体を楽しい方向へ引っ張っていきます。盛り上げ役と進行役を同時にこなせる、場づくりの達人です。",
+strengths: ["場を盛り上げながら進行も管理できる", "人の得意を見抜いて役割を配分できる", "締め切りから逆算して準備を進められる"],
+watch: ["仕切りすぎて、周りが疲れてしまうことも", "計画通りにいかないとイライラしがち"],
+env: "イベント運営・広報・チームリーダーなど、人を巻き込んで形にする場で力を発揮します。"},
+BAPE: { group: "ba", name: "頼れる盛り上げサポーター", en: "The Cheerful Organizer", catch: "明るく支えて、準備は抜かりなく",
+desc: "人の中にいることで元気になり、表現や会話を楽しむタイプ。前に出て仕切るより、決まった役割をきっちりこなしながら場の空気を温めるのが得意です。準備が丁寧で気配りもできるので、「いてくれると安心する」と頼られがちです。",
+strengths: ["準備の丁寧さと気配りを両立できる", "場の空気を読んでフォローに入れる", "約束や段取りをきちんと守れる"],
+watch: ["自分の希望を後回しにしてしまいがち", "指示が曖昧だと不安になりやすい"],
+env: "接客・調整役・イベント運営スタッフなど、人と関わりながら支える役割に向いています。"},
+BAID: { group: "ba", name: "ノリで引っ張るムードメーカー", en: "The Spark Leader", catch: "思いついたら即行動、みんなを巻き込む",
+desc: "明るく表現豊かで、思いついた企画をその場のノリで立ち上げてしまうタイプ。計画より勢い、考えるよりまず動く。その熱量に周りも巻き込まれて、気づけば場の中心で仕切っています。退屈が一番の敵です。",
+strengths: ["瞬発力と、人を巻き込む熱量", "アイデアを次々に生み出せる", "沈んだ空気を一気に変えられる"],
+watch: ["飽きっぽく、後片付けや仕上げが苦手", "勢いで周りを振り回してしまうことも"],
+env: "企画・配信・イベント・営業など、自由で刺激のある場で真価を発揮します。"},
+BAIE: { group: "ba", name: "自由なエンタメ担当", en: "The Free Entertainer", catch: "楽しそうな方へ、みんなと一緒に飛び込む",
+desc: "明るく感性豊かで、その場のノリと直感で動くタイプ。自分から仕切るより、誰かの企画に乗って場を盛り上げるのが得意で、いるだけで空気が明るくなります。縛られるのは苦手で、自由な環境ほど輝きます。",
+strengths: ["場を明るくする存在感", "変化に柔軟に適応できる", "人の気持ちに寄り添う共感力"],
+watch: ["継続や締め切りの管理が苦手", "楽しさに流されて後回しが増えることも"],
+env: "接客・エンタメ・自由度の高いチームなど、人と関わりながら自由に動ける環境に向いています。"},
+BSPD: { group: "bs", name: "段取り上手な司令塔", en: "The Bright Strategist", catch: "明るく仕切って、合理的に勝ちにいく",
+desc: "社交的でありながら頭の中は理系で、数字や仕組みに基づいて判断するタイプ。計画を立てて人に指示を出し、効率よく目標へ進めていくのが得意です。明るさと合理性を併せ持つので、頼れるリーダーとして見られがちです。",
+strengths: ["合理的な段取りで物事を進められる", "決断が速く、推進力がある", "分かりやすく説明して人を動かせる"],
+watch: ["効率を優先して、人の感情を置き去りにすることも", "強引に見えて周りが萎縮する場合がある"],
+env: "プロジェクトリーダー・運営・マネジメントなど、責任を持って仕切る場で力を発揮します。"},
+BSPE: { group: "bs", name: "頼れる実務エース", en: "The Dependable Ace", catch: "明るく確実、任された仕事はきっちり仕上げる",
+desc: "人当たりが良く社交的で、理系的な正確さと計画性を持つタイプ。役割や目標を与えられると、段取りを組んで確実に仕上げていきます。明るさと信頼性を両立しているので、現場のエースとして重宝されます。",
+strengths: ["正確さと社交性を両立できる", "計画通りに実行する力", "トラブル時も冷静に対応できる"],
+watch: ["指示待ちになりがちで、自分から決めるのが遅れることも", "想定外の変化球への対応に時間がかかる"],
+env: "技術サポート・運用・品質管理・調整業務など、正確さが求められる現場で輝きます。"},
+BSID: { group: "bs", name: "ひらめきで攻める開拓者", en: "The Bold Pioneer", catch: "思いついたら即実験、周りを巻き込んで進む",
+desc: "明るく好奇心旺盛で、仕組みや新しい技術に惹かれるタイプ。思いついたら計画より先に試してみて、その勢いで周りも巻き込んでいきます。起業家気質で、誰もやっていないことに挑むのが大好きです。",
+strengths: ["行動力と実験精神", "その場で機転を利かせられる", "人を巻き込んで流れを作れる"],
+watch: ["後先を考えず突っ走ってしまうことも", "継続や細かい管理が苦手"],
+env: "新規事業・開発・営業・スタートアップなど、変化と挑戦のある環境に向いています。"},
+BSIE: { group: "bs", name: "フットワーク軽い解決屋", en: "The Quick Fixer", catch: "呼ばれたらすぐ駆けつけ、その場で直す",
+desc: "明るく社交的で、機械や仕組みに強いタイプ。計画を立てるより、その場で状況を見て即座に対応するのが得意です。指示を受けて現場に駆けつけ、問題をサッと解決する姿は、周りから頼りにされます。",
+strengths: ["現場での即応力とフットワーク", "仕組みを理解する技術的センス", "人当たりが良く、頼まれごとを引き受けやすい"],
+watch: ["長期計画や地道な継続作業が苦手", "記録や報告を後回しにしがち"],
+env: "現場サポート・修理・イベント技術など、手を動かしてすぐ成果が見える場で力を発揮します。"},
+QAPD: { group: "qa", name: "静かに全体を描く演出家", en: "The Quiet Director", catch: "表に出ず、物語と段取りで場を動かす",
+desc: "一人の時間を大切にし、言葉や物語の世界に深く没頭するタイプ。表立って騒ぐことは少なくても、頭の中では全体の構成や段取りを描いていて、少人数の場では静かに方向を決めていきます。影の演出家のような存在です。",
+strengths: ["構成力と文章力で全体を設計できる", "先を読んで段取りを組める", "少人数の場で落ち着いてリードできる"],
+watch: ["大人数の場では消耗しやすい", "考えすぎて発信や着手が遅れることも"],
+env: "企画・編集・執筆、少人数プロジェクトなど、静かに集中できる環境で力を発揮します。"},
+QAPE: { group: "qa", name: "丁寧な言葉の職人", en: "The Careful Wordsmith", catch: "静かに、正確に、言葉を磨いて支える",
+desc: "穏やかで内向的、言葉や文章を扱うことが得意なタイプ。計画的に準備し、指示されたことを丁寧に正確に仕上げていきます。目立つことは少なくても、その丁寧さが周りの信頼を集めています。",
+strengths: ["丁寧さと正確さ", "文章を読み解く力", "地道な作業を続けられる継続力"],
+watch: ["自己主張が弱く、希望を言い出せないことも", "急な変更や想定外の事態が苦手"],
+env: "編集補助・事務・図書・サポート業務など、静かで安定した環境に向いています。"},
+QAID: { group: "qa", name: "ひらめき型の世界観ビルダー", en: "The Visionary Creator", catch: "一人の世界から、独自の物語を打ち出す",
+desc: "一人の世界に没頭し、感性とひらめきで創作するタイプ。計画より気分とインスピレーションで動き、自分の世界観やビジョンで少人数の仲間を引っ張っていきます。サークルや創作活動の主宰者タイプです。",
+strengths: ["独自の世界観と表現力", "好きなことへの没頭力", "ビジョンを示して人を惹きつけられる"],
+watch: ["気分に左右されて締め切りが不安定になりがち", "説明が不足して、意図が伝わらないことも"],
+env: "創作・ゲーム制作・サークル活動など、自分の世界観を形にできる場で輝きます。"},
+QAIE: { group: "qa", name: "感性豊かなマイペース派", en: "The Gentle Dreamer", catch: "好きなものに没頭し、自分のペースで味わう",
+desc: "静かで感受性が豊か、物語や音楽、好きなものに深く浸るタイプ。その場の気分やノリで動き、自分から仕切るより穏やかに協力するのが得意です。争いを好まず、自分のペースを守れる環境で一番力を発揮します。",
+strengths: ["豊かな感性と共感力", "好きなものへの熱量", "柔軟で、人の価値観を受け入れられる"],
+watch: ["計画や締め切りの管理が苦手", "自分の意見を言えずに抱え込むことも"],
+env: "創作補助・穏やかな職場・趣味のコミュニティなど、無理なく過ごせる環境に向いています。"},
+QSPD: { group: "qs", name: "静かな戦略家", en: "The Quiet Strategist", catch: "一人で設計し、最短ルートを指示する",
+desc: "一人の時間に集中し、仕組みや論理を分析するのが得意なタイプ。計画を緻密に立て、少人数やオンラインの場では的確に指示を出して全体を動かします。騒がず、結果で示すタイプのリーダーです。",
+strengths: ["分析力と設計力", "合理的な意思決定", "深く集中して考え抜ける"],
+watch: ["感情面への配慮が不足しがち", "完璧を求めすぎて着手が遅れることも"],
+env: "開発リード・分析・設計・研究など、裁量を持って集中できる環境で力を発揮します。"},
+QSPE: { group: "qs", name: "正確無比な実務家", en: "The Precise Specialist", catch: "静かに、正確に、任された仕事を積み上げる",
+desc: "穏やかで内向的、論理と正確さを大切にするタイプ。手順を守って計画的に進め、指示されたことを確実に仕上げていきます。派手さはなくても、「任せて安心」と言われる信頼の厚さが武器です。",
+strengths: ["正確さと信頼性", "集中力と継続力", "手順の無駄に気づいて改善できる"],
+watch: ["変化への対応に時間がかかる", "相談や自己主張が遅れがち"],
+env: "開発・運用・経理・品質管理など、正確さと安定が求められる仕事に向いています。"},
+QSID: { group: "qs", name: "孤高の実験家", en: "The Lone Experimenter", catch: "思いついたら一人で試し、結果で示す",
+desc: "一人の世界で好奇心の赴くままに実験を繰り返すタイプ。計画より「まず試す」が信条で、自分のやり方で進めながら、結果が出れば周りも自然とついてきます。独立心が強く、型にはめられることを嫌います。",
+strengths: ["実験精神と技術力", "独立心が強く、自分の判断を貫ける", "難題を突破する問題解決力"],
+watch: ["進捗の共有や報告が不足しがち", "興味のないことにはなかなか動けない"],
+env: "研究開発・個人開発・専門技術職など、自由に試せる環境で真価を発揮します。"},
+QSIE: { group: "qs", name: "マイペースな技術屋", en: "The Calm Technician", catch: "静かに手を動かし、その場で問題を解決する",
+desc: "静かで観察力があり、物事の仕組みを理解して手を動かすのが得意なタイプ。長期の計画より、その場の状況に合わせて柔軟に対応します。指示を受けて黙々と問題を解決する姿は、現場で頼りにされます。",
+strengths: ["トラブル時の冷静な対応力", "仕組みを理解する技術的センス", "無駄のない合理的な動き"],
+watch: ["長期計画や約束事の管理が苦手", "感情表現が少なく、誤解されやすい"],
+env: "技術サポート・修理・開発・現場対応など、裁量があり手を動かせる環境に向いています。"}
+};
+var ORDER = ["BAPD","BAPE","BAID","BAIE","BSPD","BSPE","BSID","BSIE",
+"QAPD","QAPE","QAID","QAIE","QSPD","QSPE","QSID","QSIE"];
+
+/* pole: [letter, English, 日本語, 説明] */
+var AXES = [
+{ key: "BQ", title: "キャラの向き", first: ["B", "Bright", "陽キャ", "人の中で場を明るくする"],
+second: ["Q", "Quiet", "隠キャ", "一人の世界で静かに充電する"]},
+{ key: "AS", title: "得意な頭の使い方", first: ["A", "Arts", "文系", "言葉・物語・人の気持ちを扱う"],
+second: ["S", "Science", "理系", "論理・仕組み・数字を扱う"]},
+{ key: "PI", title: "動き出し方", first: ["P", "Planner", "計画的", "準備してから動く"],
+second: ["I", "Improviser", "突発的", "その場のノリで即興で動く"]},
+{ key: "DE", title: "チームでの役割", first: ["D", "Director", "指示出し", "決めて、仕切って、振っていく"],
+second: ["E", "Executor", "指示受け", "受けて、確実に実行していく"]}
+];
+
+/* axis: BQ/AS/PI/DE, dir: +1 = agree leans to first letter, -1 = second */
+var QUESTIONS_BY_AXIS = {
+BQ: [
+["休み時間や集まりでは、自然と人の輪の中心にいることが多い。", 1],
+["昼休みなどは、一人で動画を見たり静かに過ごす方が落ち着く。", -1],
+["初対面の相手でも、ノリで話しかけてすぐ打ち解けられる。", 1],
+["大人数の飲み会やイベントより、少人数でまったりする方が好きだ。", -1],
+["場が静かになると、つい自分から話題を振って盛り上げたくなる。", 1],
+["人前で注目されるより、端っこで観察している方が気が楽だ。", -1],
+["友達とワイワイ騒ぐ時間が、元気の源になっている。", 1],
+["一人の世界に没頭する趣味の時間がないと、物足りなく感じる。", -1]
+],
+AS: [
+["国語や歴史など、言葉や人の物語を扱う科目が好きだった。", 1],
+["数学や理科など、答えがはっきり決まる科目の方が好きだった。", -1],
+["本や映画の感想を、言葉にして語り合うのが好きだ。", 1],
+["ものごとは、数字やデータで裏付けがあると安心する。", -1],
+["正解が一つに決まらない問いについて考えるのが面白い。", 1],
+["仕組みや原理を理解して、効率よく解くことに快感がある。", -1],
+["文章を書いたり、自分の考えを表現したりすることに抵抗がない。", 1],
+["機械やアプリの仕組みが気になって、つい調べたくなる。", -1]
+],
+PI: [
+["旅行や遊びの予定は、事前にしっかり決めておきたい。", 1],
+["予定はその場のノリで決める方が楽しい。", -1],
+["締め切りから逆算して、早めに進めておくと安心する。", 1],
+["思いついたら、計画を立てるより先にまず動いてみる。", -1],
+["買い物は、リストを作ってから行くことが多い。", 1],
+["予定が急に変わっても、むしろワクワクする。", -1],
+["持ち物や準備は、前日に揃えておくタイプだ。", 1],
+["ギリギリになってからの方が、集中力が出る。", -1]
+],
+DE: [
+["グループでは、自然と「じゃあこうしよう」と仕切る役になる。", 1],
+["役割を決めてもらえると、安心して動ける。", -1],
+["人に作業を振ったり、段取りを指示するのが得意だ。", 1],
+["指示されたことを正確にこなすことに、やりがいを感じる。", -1],
+["自分が決めた方向でみんなが動くと、気持ちがいい。", 1],
+["自分から仕切るより、サポート役の方が向いていると思う。", -1],
+["決まっていないことがあると、つい自分で決めて進めたくなる。", 1],
+["リーダーが決めた方針には、まず乗って動く方だ。", -1]
+]
+};
+/* interleave axes so the quiz feels varied: BQ, AS, PI, DE, BQ,... */
+var QUESTIONS = [];
+for (var i = 0; i < 8; i++) {
+["BQ", "AS", "PI", "DE"].forEach(function (axis) {
+var q = QUESTIONS_BY_AXIS[axis][i];
+QUESTIONS.push({ text: q[0], axis: axis, dir: q[1]});
+});
+}
+
+/* ================= helpers ================= */
+function $(id) { return document.getElementById(id);}
+function el(tag, cls, text) {
+var n = document.createElement(tag);
+if (cls) n.className = cls;
+if (text != null) n.textContent = text;
+return n;
+}
+var toastTimer = null;
+function toast(msg) {
+var t = $("toast");
+t.textContent = msg;
+t.classList.add("show");
+clearTimeout(toastTimer);
+toastTimer = setTimeout(function () { t.classList.remove("show");}, 2600);
+}
+
+/* ================= static rendering ================= */
+function renderTiles() {
+var board = $("tile-board");
+ORDER.forEach(function (code) {
+var t = TYPES[code];
+var b = el("button", "tile g-" + t.group);
+b.type = "button";
+b.setAttribute("aria-label", code + " " + t.name + "の説明を見る");
+b.appendChild(el("span", "code", code));
+b.appendChild(el("span", "tname", t.name));
+b.addEventListener("click", function () { openModal(code);});
+board.appendChild(b);
+});
+}
+function renderAxes() {
+var box = $("axes");
+AXES.forEach(function (a) {
+var card = el("div", "axis-card");
+card.appendChild(el("h3", null, a.title));
+var poles = el("div", "axis-poles");
+[a.first, a.second].forEach(function (p, idx) {
+if (idx === 1) poles.appendChild(el("span", "axis-vs", "vs"));
+var pole = el("div", "pole");
+var head = el("div");
+head.appendChild(el("span", "letter", p[0]));
+head.appendChild(el("span", "pname", p[1]));
+head.appendChild(el("span", "pjp", p[2]));
+pole.appendChild(head);
+pole.appendChild(el("p", null, p[3]));
+poles.appendChild(pole);
+});
+card.appendChild(poles);
+box.appendChild(card);
+});
+}
+var myType = null;
+function renderTypeGroups() {
+var box = $("type-groups");
+box.innerHTML = "";
+["ba", "bs", "qa", "qs"].forEach(function (g) {
+var block = el("div", "group-block");
+var head = el("div", "group-head");
+head.appendChild(el("span", "group-dot dot-" + g));
+head.appendChild(el("h3", null, GROUPS[g].label));
+head.appendChild(el("span", "gdesc", GROUPS[g].desc));
+block.appendChild(head);
+var grid = el("div", "type-grid");
+ORDER.filter(function (c) { return TYPES[c].group === g;}).forEach(function (code) {
+var t = TYPES[code];
+var card = el("button", "type-card c-" + g + (code === myType ? " is-mine" : ""));
+card.type = "button";
+card.setAttribute("aria-label", code + " " + t.name + "の説明を見る");
+if (code === myType) card.appendChild(el("span", "mine-tag", "あなたのタイプ"));
+card.appendChild(el("div", "code", code));
+card.appendChild(el("div", "tname", t.name));
+card.appendChild(el("div", "ten", t.en));
+card.appendChild(el("p", "catch", t.catch));
+card.addEventListener("click", function () { openModal(code);});
+grid.appendChild(card);
+});
+block.appendChild(grid);
+box.appendChild(block);
+});
+}
+
+/* ================= modal ================= */
+var lastFocus = null;
+function fillList(id, items) {
+var ul = $(id);
+ul.innerHTML = "";
+items.forEach(function (s) { ul.appendChild(el("li", null, s));});
+}
+function openModal(code) {
+var t = TYPES[code];
+lastFocus = document.activeElement;
+var codeEl = $("modal-code");
+codeEl.textContent = code;
+codeEl.style.color = "var(--" + t.group + ")";
+$("modal-name").textContent = t.name;
+$("modal-en").textContent = t.en;
+$("modal-catch").textContent = t.catch + "（" + GROUPS[t.group].label + "）";
+$("modal-desc").textContent = t.desc;
+fillList("modal-strengths", t.strengths);
+fillList("modal-watch", t.watch);
+$("modal-env").textContent = t.env;
+$("modal-backdrop").hidden = false;
+$("btn-modal-close").focus();
+}
+function closeModal() {
+$("modal-backdrop").hidden = true;
+if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+$("btn-modal-close").addEventListener("click", closeModal);
+$("modal-backdrop").addEventListener("click", function (e) {
+if (e.target === this) closeModal();
+});
+document.addEventListener("keydown", function (e) {
+if (e.key === "Escape" && !$("modal-backdrop").hidden) closeModal();
+});
+
+/* ================= quiz ================= */
+var answers = new Array(QUESTIONS.length).fill(null);
+var current = 0;
+var advancing = false;
+var SCALE = [
+{ value: 2, cls: "s2", label: "とてもそう思う"},
+{ value: 1, cls: "s1", label: "ややそう思う"},
+{ value: 0, cls: "s0", label: "どちらともいえない"},
+{ value: -1, cls: "sm1", label: "ややそう思わない"},
+{ value: -2, cls: "sm2", label: "まったくそう思わない"}
+];
+function renderScale() {
+var scale = $("scale");
+scale.innerHTML = "";
+SCALE.forEach(function (s) {
+var b = el("button", "scale-btn " + s.cls);
+b.type = "button";
+b.setAttribute("aria-label", s.label);
+b.dataset.value = s.value;
+b.addEventListener("click", function () { answer(s.value);});
+scale.appendChild(b);
+});
+}
+function showScreen(name) {
+$("screen-start").hidden = name !== "start";
+$("screen-quiz").hidden = name !== "quiz";
+$("screen-result").hidden = name !== "result";
+$("types-section").hidden = name === "quiz";
+$("page-footer").hidden = name === "quiz";
+window.scrollTo({ top: 0, behavior: "auto"});
+}
+function showQuestion(idx) {
+current = idx;
+var q = QUESTIONS[idx];
+$("q-now").textContent = idx + 1;
+var answered = answers.filter(function (a) { return a !== null;}).length;
+$("progress-fill").style.width = (answered / QUESTIONS.length * 100) + "%";
+$("progress").setAttribute("aria-valuenow", answered);
+$("q-text").textContent = q.text;
+var card = $("q-card");
+card.classList.remove("swap");
+void card.offsetWidth;
+card.classList.add("swap");
+var btns = $("scale").children;
+for (var i = 0; i < btns.length; i++) {
+var v = Number(btns[i].dataset.value);
+btns[i].className = "scale-btn " + SCALE[i].cls;
+if (answers[idx] === v) {
+btns[i].classList.add(v > 0 ? "selected-pos" : v < 0 ? "selected-neg" : "selected-mid");
+}
+}
+$("btn-back").style.visibility = idx === 0 ? "hidden" : "visible";
+}
+function answer(value) {
+if (advancing) return;
+answers[current] = value;
+showQuestion(current);
+advancing = true;
+setTimeout(function () {
+advancing = false;
+if (current < QUESTIONS.length - 1) {
+showQuestion(current + 1);
+} else {
+showResult();
+}
+}, 240);
+}
+function startQuiz() {
+answers = new Array(QUESTIONS.length).fill(null);
+showScreen("quiz");
+showQuestion(0);
+}
+$("btn-start").addEventListener("click", startQuiz);
+$("btn-retry").addEventListener("click", startQuiz);
+$("btn-quit").addEventListener("click", function () { showScreen("start");});
+$("btn-back").addEventListener("click", function () {
+if (current > 0) showQuestion(current - 1);
+});
+document.addEventListener("keydown", function (e) {
+if ($("screen-quiz").hidden || !$("modal-backdrop").hidden) return;
+var map = { "1": 2, "2": 1, "3": 0, "4": -1, "5": -2};
+if (e.key in map) answer(map[e.key]);
+else if (e.key === "ArrowLeft" && current > 0) showQuestion(current - 1);
+});
+
+/* ================= result ================= */
+var lastResultText = "";
+function computeResult() {
+var scores = {};
+AXES.forEach(function (a) { scores[a.key] = 0;});
+QUESTIONS.forEach(function (q, i) {
+scores[q.axis] += (answers[i] || 0) * q.dir;
+});
+var code = "";
+var percents = {};
+AXES.forEach(function (a) {
+var max = 16; /* 8 questions x 2 */
+var pctFirst = Math.round((scores[a.key] + max) / (max * 2) * 100);
+percents[a.key] = pctFirst;
+code += scores[a.key] >= 0 ? a.first[0] : a.second[0];
+});
+return { code: code, percents: percents};
+}
+function showResult() {
+var r = computeResult();
+var t = TYPES[r.code];
+myType = r.code;
+showScreen("result");
+
+var hero = $("result-hero");
+hero.className = "result-hero g-" + t.group;
+$("result-code").textContent = r.code;
+$("result-name").textContent = t.name;
+$("result-en").textContent = t.en;
+$("result-catch").textContent = t.catch;
+$("result-group").textContent = GROUPS[t.group].label + "（" + GROUPS[t.group].desc.split(" — ")[0] + "）";
+$("result-desc").textContent = t.desc;
+fillList("result-strengths", t.strengths);
+fillList("result-watch", t.watch);
+$("result-env").textContent = t.env;
+
+var bars = $("result-bars");
+bars.innerHTML = "";
+var closeAxes = [];
+var summaryParts = [];
+AXES.forEach(function (a) {
+var pctFirst = r.percents[a.key];
+var firstWins = pctFirst >= 50;
+var winPct = firstWins ? pctFirst : 100 - pctFirst;
+var winLetter = firstWins ? a.first[0] : a.second[0];
+summaryParts.push(winLetter + " " + winPct + "%");
+if (winPct <= 56) closeAxes.push(a.title + "（" + a.first[2] + "/" + a.second[2] + "）");
+
+var row = el("div", "bar-row");
+var labels = el("div", "bar-labels");
+var left = el("span", firstWins ? "" : "dim");
+left.textContent = a.first[0] + " " + a.first[2] + " ";
+left.appendChild(el("span", "pct", pctFirst + "%"));
+var right = el("span", firstWins ? "dim" : "");
+right.appendChild(el("span", "pct", (100 - pctFirst) + "%"));
+right.appendChild(document.createTextNode(" " + a.second[2] + " " + a.second[0]));
+labels.appendChild(left);
+labels.appendChild(right);
+row.appendChild(labels);
+var track = el("div", "bar-track");
+var fill = el("div", "bar-fill");
+if (firstWins) {
+fill.style.left = "0%";
+fill.style.width = "0%";
+requestAnimationFrame(function () {
+requestAnimationFrame(function () { fill.style.width = pctFirst + "%";});
+});
+} else {
+fill.style.left = "100%";
+fill.style.width = "0%";
+requestAnimationFrame(function () {
+requestAnimationFrame(function () {
+fill.style.left = pctFirst + "%";
+fill.style.width = (100 - pctFirst) + "%";
+});
+});
+}
+track.appendChild(fill);
+row.appendChild(track);
+bars.appendChild(row);
+});
+
+var note = $("result-note");
+if (closeAxes.length) {
+note.hidden = false;
+note.textContent = "※ " + closeAxes.join("、") + " は僅差でした。状況や相手によって、反対側の面が出ることもあるかもしれません。";
+} else {
+note.hidden = true;
+}
+
+lastResultText =
+"私のタイプは " + r.code + "「" + t.name + "」(" + t.en + ") でした。\n" +
+summaryParts.join(" / ") + "\n" + t.catch;
+
+renderTypeGroups();
+$("result-code").focus({ preventScroll: true});
+}
+$("btn-copy").addEventListener("click", function () {
+function done() { toast("結果をコピーしました");}
+function fallback() {
+var ta = document.createElement("textarea");
+ta.value = lastResultText;
+ta.style.position = "fixed";
+ta.style.opacity = "0";
+document.body.appendChild(ta);
+ta.select();
+try {
+document.execCommand("copy");
+done();
+} catch (e) {
+toast("コピーできませんでした");
+}
+document.body.removeChild(ta);
+}
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(lastResultText).then(done, fallback);
+} else {
+fallback();
+}
+});
+
+/* ================= init ================= */
+renderTiles();
+renderAxes();
+renderTypeGroups();
+renderScale();
+</script>
+</body>
+</html>
