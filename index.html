@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>16タイプ診断</title>
+<title>16タイプクラス診断</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
@@ -25,14 +25,23 @@ color-scheme: light dark;
 --accent: #4f46c8;
 --accent-ink: #ffffff;
 --accent-soft: #e8e6fb;
---ba: #a8660a;
---ba-bg: #f9eed8;
---bs: #256fae;
---bs-bg: #e1eef9;
---qa: #6d4fc4;
---qa-bg: #efe9fb;
---qs: #14795c;
---qs-bg: #e0f3ea;
+--neg: #b45309;
+--ef: #a8660a;
+--ef-bg: #f9eed8;
+--et: #256fae;
+--et-bg: #e1eef9;
+--if: #6d4fc4;
+--if-bg: #efe9fb;
+--it: #14795c;
+--it-bg: #e0f3ea;
+--str-bg: #ddf2e7;
+--str-ink: #0f6b4a;
+--watch-bg: #fdeeda;
+--watch-ink: #9a5b0b;
+--env-bg: #e1eef9;
+--env-ink: #1d5c8f;
+--aru-bg: #fdf3d0;
+--aru-ink: #7c5a08;
 --shadow: 0 18px 44px rgba(25, 28, 46, 0.12);
 --radius: 20px;
 }
@@ -48,14 +57,23 @@ color-scheme: light dark;
 --accent: #8b83f0;
 --accent-ink: #14122b;
 --accent-soft: #2b2852;
---ba: #f0b45c;
---ba-bg: #3d2f16;
---bs: #7cbbe8;
---bs-bg: #1b3049;
---qa: #b79df2;
---qa-bg: #2c2447;
---qs: #5fd3ae;
---qs-bg: #17382e;
+--neg: #e8a04c;
+--ef: #f0b45c;
+--ef-bg: #3d2f16;
+--et: #7cbbe8;
+--et-bg: #1b3049;
+--if: #b79df2;
+--if-bg: #2c2447;
+--it: #5fd3ae;
+--it-bg: #17382e;
+--str-bg: #17382e;
+--str-ink: #7be0bd;
+--watch-bg: #3d2f16;
+--watch-ink: #f0b45c;
+--env-bg: #1b3049;
+--env-ink: #8ec8ee;
+--aru-bg: #3a2f14;
+--aru-ink: #f5d76e;
 --shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
 }
 }
@@ -65,7 +83,7 @@ body {
 margin: 0;
 background:
 radial-gradient(720px 420px at 88% -80px, var(--accent-soft), transparent 65%),
-radial-gradient(560px 380px at -120px 340px, var(--qs-bg), transparent 65%),
+radial-gradient(560px 380px at -120px 340px, var(--it-bg), transparent 65%),
 var(--bg);
 color: var(--ink);
 font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
@@ -73,7 +91,7 @@ line-height: 1.7;
 padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
 }
 button { font: inherit; cursor: pointer; min-height: 2.25rem;}
-button:focus-visible, a:focus-visible {
+button:focus-visible, a:focus-visible, select:focus-visible {
 outline: 3px solid var(--accent);
 outline-offset: 2px;
 }
@@ -162,10 +180,10 @@ display: block;
 line-height: 1.25;
 }
 .tile > .tname { font-size: 0.72rem; font-weight: 700; display: block; margin-top: 3px; line-height: 1.4;}
-.g-ba { background: var(--ba-bg); color: var(--ba);}
-.g-bs { background: var(--bs-bg); color: var(--bs);}
-.g-qa { background: var(--qa-bg); color: var(--qa);}
-.g-qs { background: var(--qs-bg); color: var(--qs);}
+.g-ef { background: var(--ef-bg); color: var(--ef);}
+.g-et { background: var(--et-bg); color: var(--et);}
+.g-if { background: var(--if-bg); color: var(--if);}
+.g-it { background: var(--it-bg); color: var(--it);}
 .tile-caption { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 12px;}
 
 /* ---------- sections ---------- */
@@ -205,8 +223,8 @@ margin-right: 6px;
 .group-head h3 { margin: 0; font-size: 1.15rem;}
 .gdesc { color: var(--muted); font-size: 0.9rem;}
 .group-dot { width: 12px; height: 12px; border-radius: 4px; align-self: center; flex: none;}
-.dot-ba { background: var(--ba);}.dot-bs { background: var(--bs);}
-.dot-qa { background: var(--qa);}.dot-qs { background: var(--qs);}
+.dot-ef { background: var(--ef);}.dot-et { background: var(--et);}
+.dot-if { background: var(--if);}.dot-it { background: var(--it);}
 .type-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;}
 .type-card {
 text-align: left;
@@ -243,13 +261,22 @@ background: var(--accent); color: var(--accent-ink);
 font-size: 0.72rem; font-weight: 900;
 border-radius: 999px; padding: 2px 10px;
 }
-.c-ba > .code { color: var(--ba);}.c-bs > .code { color: var(--bs);}
-.c-qa > .code { color: var(--qa);}.c-qs > .code { color: var(--qs);}
+.c-ef > .code { color: var(--ef);}.c-et > .code { color: var(--et);}
+.c-if > .code { color: var(--if);}.c-it > .code { color: var(--it);}
+.char-mini {
+width: 72px; height: 96px;
+object-fit: cover; object-position: top center;
+border-radius: 12px;
+display: block;
+margin: 0 auto 10px;
+background: var(--surface-2);
+}
 
 /* ---------- quiz ---------- */
 .quiz-shell { max-width: 680px; margin: 0 auto; padding-top: 40px;}
 .quiz-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;}
-.quiz-count { font-weight: 900; font-family: "Sora", sans-serif; letter-spacing: 0.05em;}
+.quiz-count { font-weight: 900; font-family: "Sora", sans-serif; letter-spacing: 0.05em; white-space: nowrap;}
+#btn-quit { white-space: nowrap;}
 .quiz-count small { color: var(--muted); font-weight: 600;}
 .btn-text {
 background: none; border: none; color: var(--muted);
@@ -262,33 +289,50 @@ border-radius: 999px; overflow: hidden; margin-bottom: 30px;
 }
 .progress-fill {
 height: 100%; width: 0%;
-background: linear-gradient(90deg, var(--qs), var(--accent));
+background: linear-gradient(90deg, var(--it), var(--accent));
 border-radius: 999px;
 transition: width 0.35s ease;
 }
-.q-card {
-background: var(--surface);
-border: 1px solid var(--line);
-border-radius: 26px;
-box-shadow: var(--shadow);
-padding: 44px 36px 36px;
-text-align: center;
-}
-.q-card.swap { animation: qin 0.28s ease;}
+.quiz-lead { color: var(--muted); font-size: 0.92rem; margin: 0 0 18px;}
+.q-list { display: grid; gap: 14px;}
+.q-list.swap { animation: qin 0.28s ease;}
 @keyframes qin {
 from { opacity: 0; transform: translateX(18px);}
 to { opacity: 1; transform: none;}
 }
+.q-card {
+background: var(--surface);
+border: 1px solid var(--line);
+border-radius: 22px;
+box-shadow: 0 6px 18px rgba(25, 28, 46, 0.06);
+padding: 24px 28px 20px;
+text-align: center;
+scroll-margin-top: 24px;
+}
+.q-card.missing { outline: 2px solid var(--neg); outline-offset: -1px;}
+.q-head { display: flex; gap: 12px; align-items: flex-start; text-align: left; margin-bottom: 20px;}
+.q-num {
+flex: none;
+font-family: "Sora", sans-serif;
+font-weight: 800;
+font-size: 0.85rem;
+background: var(--accent-soft);
+color: var(--accent);
+border-radius: 999px;
+padding: 2px 12px;
+margin-top: 3px;
+transition: background 0.15s ease, color 0.15s ease;
+}
+.q-card.answered .q-num { background: var(--accent); color: var(--accent-ink);}
 .q-text {
 font-family: "Shippori Mincho B1", serif;
 font-weight: 700;
-font-size: clamp(1.25rem, 4.4vw, 1.65rem);
-line-height: 1.65;
-margin: 0 0 38px;
-min-height: 3.3em;
-display: flex; align-items: center; justify-content: center;
+font-size: clamp(1.08rem, 3.6vw, 1.3rem);
+line-height: 1.6;
+margin: 0;
+flex: 1;
 }
-.scale { display: flex; justify-content: center; align-items: center; gap: clamp(8px, 3vw, 22px);}
+.scale { display: flex; justify-content: center; align-items: center; gap: clamp(4px, 1.6vw, 14px);}
 .scale-btn {
 border-radius: 50%;
 border: 2.5px solid var(--line);
@@ -299,32 +343,65 @@ transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease
 position: relative;
 }
 .scale-btn:hover { transform: scale(1.12);}
-.scale-btn.s2 { width: 62px; height: 62px; border-color: var(--accent);}
-.scale-btn.s1 { width: 50px; height: 50px; border-color: var(--accent); opacity: 0.75;}
-.scale-btn.s0 { width: 40px; height: 40px;}
-.scale-btn.sm1 { width: 50px; height: 50px; border-color: var(--ba); opacity: 0.8;}
-.scale-btn.sm2 { width: 62px; height: 62px; border-color: var(--ba);}
+.scale-btn.s3 { width: 54px; height: 54px; border-color: var(--accent);}
+.scale-btn.s2 { width: 48px; height: 48px; border-color: var(--accent); opacity: 0.85;}
+.scale-btn.s1 { width: 42px; height: 42px; border-color: var(--accent); opacity: 0.7;}
+.scale-btn.s0 { width: 36px; height: 36px;}
+.scale-btn.sm1 { width: 42px; height: 42px; border-color: var(--neg); opacity: 0.75;}
+.scale-btn.sm2 { width: 48px; height: 48px; border-color: var(--neg); opacity: 0.85;}
+.scale-btn.sm3 { width: 54px; height: 54px; border-color: var(--neg);}
 .scale-btn.selected-pos { background: var(--accent); opacity: 1; transform: scale(1.12);}
-.scale-btn.selected-neg { background: var(--ba); opacity: 1; transform: scale(1.12);}
+.scale-btn.selected-neg { background: var(--neg); opacity: 1; transform: scale(1.12);}
 .scale-btn.selected-mid { background: var(--muted); border-color: var(--muted); transform: scale(1.12);}
 .scale-labels {
 display: flex; justify-content: space-between;
-max-width: 460px; margin: 16px auto 0;
-font-size: 0.88rem; font-weight: 700;
+max-width: 430px; margin: 12px auto 0;
+font-size: 0.82rem; font-weight: 700;
 }
 .l-pos { color: var(--accent);}
-.l-neg { color: var(--ba);}
-.quiz-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 22px;}
-.quiz-hint { color: var(--muted); font-size: 0.82rem;}
+.l-neg { color: var(--neg);}
+.quiz-nav {
+position: sticky;
+bottom: calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+display: flex; justify-content: space-between; align-items: center; gap: 12px;
+margin-top: 22px;
+background: var(--surface);
+border: 1px solid var(--line);
+border-radius: 999px;
+padding: 10px 12px;
+box-shadow: var(--shadow);
+z-index: 10;
+}
+.btn-next {
+background: var(--accent);
+color: var(--accent-ink);
+border: none;
+border-radius: 999px;
+padding: 12px 26px;
+font-weight: 900;
+letter-spacing: 0.03em;
+transition: filter 0.15s ease, transform 0.15s ease;
+}
+.btn-next:hover { filter: brightness(1.08); transform: translateY(-1px);}
+.quiz-remaining { color: var(--muted); font-size: 0.85rem; font-weight: 700; text-align: center;}
 
 /* ---------- result ---------- */
 .result-shell { max-width: 760px; margin: 0 auto; padding-top: 44px;}
 .result-hero {
 border-radius: 28px;
-padding: 46px 36px 40px;
+padding: 40px 36px 40px;
 text-align: center;
 box-shadow: var(--shadow);
 border: 1px solid var(--line);
+}
+.char-hero {
+width: 210px; height: 280px;
+object-fit: cover; object-position: top center;
+border-radius: 20px;
+display: block;
+margin: 0 auto 18px;
+background: var(--surface);
+box-shadow: var(--shadow);
 }
 .result-eyebrow { font-weight: 900; letter-spacing: 0.14em; font-size: 0.85rem;}
 .result-code {
@@ -366,7 +443,6 @@ margin-top: 18px;
 .result-desc p { margin: 0;}
 .result-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px;}
 .mini-card {
-background: var(--surface);
 border: 1px solid var(--line);
 border-radius: var(--radius);
 padding: 22px 24px;
@@ -375,6 +451,20 @@ padding: 22px 24px;
 .mini-card ul { margin: 0; padding-left: 1.2em;}
 .mini-card li { margin: 4px 0;}
 .mini-card p { margin: 0;}
+.card-strength { background: var(--str-bg); }
+.card-strength h3 { color: var(--str-ink); }
+.card-watch { background: var(--watch-bg); }
+.card-watch h3 { color: var(--watch-ink); }
+.card-env { background: var(--env-bg); margin-top: 14px; }
+.card-env h3 { color: var(--env-ink); }
+.card-aruaru { background: var(--aru-bg); margin-top: 14px; }
+.card-aruaru h3 { color: var(--aru-ink); }
+.aruaru-text {
+font-family: "Shippori Mincho B1", serif;
+font-weight: 700;
+font-size: 1.15rem;
+line-height: 1.7;
+}
 .bars-card {
 background: var(--surface);
 border: 1px solid var(--line);
@@ -396,6 +486,89 @@ border-radius: 999px;
 transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1), left 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .bar-note { color: var(--muted); font-size: 0.88rem; margin: 16px 0 0;}
+
+/* ---------- compatibility ---------- */
+.compat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px;}
+.compat-panel {
+border: 1px solid var(--line);
+border-radius: var(--radius);
+padding: 22px 24px;
+}
+.compat-panel h3 { margin: 0 0 14px; font-size: 1rem;}
+.compat-good { background: var(--str-bg); }
+.compat-good h3 { color: var(--str-ink); }
+.compat-bad { background: var(--watch-bg); }
+.compat-bad h3 { color: var(--watch-ink); }
+.compat-item { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px;}
+.compat-item:last-child { margin-bottom: 0;}
+.compat-item img {
+width: 52px; height: 68px; flex: none;
+object-fit: cover; object-position: top center;
+border-radius: 10px; background: var(--surface);
+}
+.compat-item .cname { font-weight: 900; font-size: 0.95rem; line-height: 1.4;}
+.compat-item .cname small { font-family: "Sora", sans-serif; color: var(--muted); font-weight: 700; margin-left: 4px;}
+.compat-item .creason { font-size: 0.86rem; color: var(--muted); line-height: 1.55; margin-top: 2px;}
+
+/* ---------- checker ---------- */
+.checker-card {
+background: var(--surface);
+border: 1px solid var(--line);
+border-radius: var(--radius);
+padding: 26px 30px;
+margin-top: 14px;
+}
+.checker-card h3 { margin: 0 0 6px; font-size: 1rem;}
+.checker-card p { color: var(--muted); font-size: 0.9rem; margin: 0 0 14px;}
+.checker-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center;}
+.checker-row select {
+font: inherit; font-weight: 700;
+background: var(--surface-2); color: var(--ink);
+border: 1px solid var(--line); border-radius: 12px;
+padding: 10px 14px; min-height: 44px; flex: 1; min-width: 220px;
+}
+.checker-result {
+margin-top: 16px; padding: 16px 18px;
+border-radius: 14px;
+background: var(--surface-2);
+border: 1px solid var(--line);
+}
+.checker-result .verdict { font-weight: 900; font-size: 1.05rem;}
+.checker-result p { color: var(--ink); margin: 4px 0 0; font-size: 0.95rem;}
+
+/* ---------- share card ---------- */
+.share-card {
+border: 2px solid var(--line);
+border-radius: 28px;
+padding: 34px 28px 30px;
+margin-top: 14px;
+text-align: center;
+}
+.share-card img {
+width: 160px; height: 214px;
+object-fit: cover; object-position: top center;
+border-radius: 18px; display: block; margin: 0 auto 14px;
+background: var(--surface); box-shadow: var(--shadow);
+}
+.share-card .sc-code {
+font-family: "Sora", sans-serif;
+font-weight: 800; font-size: 2.6rem; letter-spacing: 0.08em; line-height: 1.1;
+}
+.share-card .sc-name {
+font-family: "Shippori Mincho B1", serif;
+font-weight: 800; font-size: 1.35rem; margin: 2px 0 6px;
+}
+.share-card .sc-aruaru { font-weight: 700; font-size: 0.95rem; margin: 0 0 16px;}
+.share-card .sc-axes {
+display: flex; justify-content: center; flex-wrap: wrap; gap: 8px;
+font-family: "Sora", sans-serif; font-weight: 700; font-size: 0.85rem;
+}
+.share-card .sc-axes span {
+background: var(--surface); border: 1px solid var(--line);
+border-radius: 999px; padding: 3px 12px;
+}
+.share-caption { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 10px;}
+
 .result-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 30px;}
 
 /* ---------- modal / toast ---------- */
@@ -428,6 +601,19 @@ animation: sheet 0.25s ease;
 .modal h4 { margin: 20px 0 6px; font-size: 0.95rem;}
 .modal ul { margin: 0; padding-left: 1.2em;}
 .modal p { margin: 0;}
+.modal-aruaru {
+background: var(--aru-bg);
+border-radius: 14px;
+padding: 14px 16px;
+margin-top: 16px;
+font-weight: 700;
+}
+.char-modal {
+width: 120px; height: 160px;
+object-fit: cover; object-position: top center;
+border-radius: 14px; display: block; margin: 0 auto 14px;
+background: var(--surface-2);
+}
 .btn-close {
 flex: none; width: 40px; height: 40px; border-radius: 50%;
 border: 1px solid var(--line); background: var(--surface-2);
@@ -451,21 +637,27 @@ footer { margin-top: 72px; color: var(--muted); font-size: 0.85rem; text-align: 
 .hero { grid-template-columns: 1fr; gap: 34px; padding-top: 36px;}
 .type-grid { grid-template-columns: repeat(2, 1fr);}
 .axes { grid-template-columns: 1fr;}
+.compat-grid { grid-template-columns: 1fr;}
 }
 @media (max-width: 560px) {
 .wrap { padding: 0 16px 56px;}
 .tile-board { gap: 8px;}
 .tile { min-height: 74px; padding: 13px 2px 10px; border-radius: 13px;}
 .tile > .tname { font-size: 0.64rem;}
-.q-card { padding: 34px 20px 30px;}
-.scale-btn.s2, .scale-btn.sm2 { width: 54px; height: 54px;}
-.scale-btn.s1, .scale-btn.sm1 { width: 44px; height: 44px;}
-.scale-btn.s0 { width: 38px; height: 38px;}
+.q-card { padding: 20px 16px 18px;}
+.scale-btn.s3, .scale-btn.sm3 { width: 42px; height: 42px;}
+.scale-btn.s2, .scale-btn.sm2 { width: 38px; height: 38px;}
+.scale-btn.s1, .scale-btn.sm1 { width: 34px; height: 34px;}
+.scale-btn.s0 { width: 30px; height: 30px;}
+.quiz-nav { padding: 8px;}
+.btn-next { padding: 11px 18px;}
+.quiz-remaining { font-size: 0.78rem;}
 .result-cols { grid-template-columns: 1fr;}
 .result-hero { padding: 38px 20px 32px;}
-.bars-card, .result-desc { padding: 22px 20px;}
+.bars-card, .result-desc, .checker-card { padding: 22px 20px;}
 .btn-primary { width: 100%;}
 .result-actions > .btn-primary, .result-actions > .btn-ghost { width: 100%;}
+.char-hero { width: 180px; height: 240px;}
 }
 @media (prefers-reduced-motion: reduce) {
 *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important;}
@@ -479,14 +671,14 @@ html { scroll-behavior: auto;}
 <div id="screen-start">
 <div class="hero">
 <div>
-<span class="badge">32の質問でわかる性格タイプ診断</span>
+<span class="badge">20の質問でわかるクラス診断</span>
 <h1>あなたのタイプは、<br /><span class="hl">16のうち</span>どれ？</h1>
 <p class="lead">
-<strong>陽キャ／隠キャ</strong>、<strong>文系／理系</strong>、<strong>計画的／突発的</strong>、<strong>指示出し／指示受け</strong>。
-日常の場面を思い浮かべながら直感で答えていくと、4つの軸からあなたの傾向を読み取り、16タイプのうち最も近いものを診断します。
+<strong>外向性／内向性</strong>、<strong>感情型／論理型</strong>、<strong>判断型／知覚型</strong>、<strong>挑戦型／安定型</strong>。
+普段の自分を思い浮かべながら直感で答えていくと、4つの軸からあなたの傾向を読み取り、16タイプのうち最も近いものを診断します。
 </p>
 <div class="meta-chips">
-<span>全32問</span><span>約3分</span><span>登録不要</span>
+<span>全20問（10問×2ページ）</span><span>約2分</span><span>登録不要</span>
 </div>
 <button class="btn-primary" id="btn-start" type="button">診断をはじめる</button>
 <p class="fine-print">
@@ -510,23 +702,18 @@ html { scroll-behavior: auto;}
 <div id="screen-quiz" hidden>
 <div class="quiz-shell">
 <div class="quiz-top">
-<div class="quiz-count"><span id="q-now">1</span> <small>/ 32</small></div>
+<div class="quiz-count" id="quiz-count" tabindex="-1"><span id="q-range"></span> <small id="q-page"></small></div>
 <button class="btn-text" id="btn-quit" type="button">中断してトップへ</button>
 </div>
-<div class="progress-track" role="progressbar" aria-label="診断の進み具合" aria-valuemin="0" aria-valuemax="32" aria-valuenow="0" id="progress">
+<div class="progress-track" role="progressbar" aria-label="診断の進み具合" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="progress">
 <div class="progress-fill" id="progress-fill"></div>
 </div>
-<div class="q-card" id="q-card">
-<p class="q-text" id="q-text" aria-live="polite"></p>
-<div class="scale" id="scale" role="group" aria-label="回答を選んでください"></div>
-<div class="scale-labels">
-<span class="l-pos">そう思う</span>
-<span class="l-neg">そう思わない</span>
-</div>
-</div>
+<p class="quiz-lead">10問まとめて表示しています。左ほど「そう思う」、右ほど「そう思わない」です。深く考えず、普段の自分に近い方を選んで、全部答えたら下のボタンで進みましょう。</p>
+<div class="q-list" id="q-list"></div>
 <div class="quiz-nav">
-<button class="btn-text" id="btn-back" type="button">← 前の質問へ</button>
-<span class="quiz-hint">深く考えず、普段の自分に近い方を</span>
+<button class="btn-text" id="btn-back" type="button" aria-label="前の10問へ戻る">← 前へ</button>
+<span class="quiz-remaining" id="quiz-remaining" aria-live="polite"></span>
+<button class="btn-next" id="btn-next" type="button">次の10問へ →</button>
 </div>
 </div>
 </div>
@@ -535,28 +722,34 @@ html { scroll-behavior: auto;}
 <div id="screen-result" hidden>
 <div class="result-shell">
 <div class="result-hero" id="result-hero">
+<img class="char-hero" id="result-char" alt="" />
 <div class="result-eyebrow">あなたのタイプは</div>
-<div class="result-code" id="result-code" tabindex="-1">BAPD</div>
+<div class="result-code" id="result-code" tabindex="-1">EFJC</div>
 <p class="result-name" id="result-name"></p>
 <p class="result-en" id="result-en"></p>
 <p class="result-catch" id="result-catch"></p>
 <div class="result-group"><span id="result-group"></span></div>
 </div>
 
+<div class="mini-card card-aruaru">
+<h3>このタイプのあるある</h3>
+<p class="aruaru-text" id="result-aruaru"></p>
+</div>
+
 <div class="result-desc"><p id="result-desc"></p></div>
 
 <div class="result-cols">
-<div class="mini-card">
+<div class="mini-card card-strength">
 <h3>強み</h3>
 <ul id="result-strengths"></ul>
 </div>
-<div class="mini-card">
+<div class="mini-card card-watch">
 <h3>気をつけたいところ</h3>
 <ul id="result-watch"></ul>
 </div>
 </div>
 
-<div class="mini-card" style="margin-top:14px">
+<div class="mini-card card-env">
 <h3>力を発揮しやすい環境</h3>
 <p id="result-env"></p>
 </div>
@@ -566,6 +759,38 @@ html { scroll-behavior: auto;}
 <div id="result-bars"></div>
 <p class="bar-note" id="result-note" hidden></p>
 </div>
+
+<div class="compat-grid">
+<div class="compat-panel compat-good">
+<h3>相性の合うタイプ</h3>
+<div id="compat-good"></div>
+</div>
+<div class="compat-panel compat-bad">
+<h3>相性の合わないタイプ</h3>
+<div id="compat-bad"></div>
+</div>
+</div>
+
+<div class="checker-card">
+<h3>友達との相性をチェック</h3>
+<p>友達のタイプを選ぶと、あなたとの相性が表示されます。友達に診断してもらって、試してみましょう。</p>
+<div class="checker-row">
+<select id="checker-select" aria-label="友達のタイプを選んでください"></select>
+</div>
+<div class="checker-result" id="checker-result" hidden>
+<div class="verdict" id="checker-verdict"></div>
+<p id="checker-text"></p>
+</div>
+</div>
+
+<div class="share-card" id="share-card">
+<img id="share-char" alt="" />
+<div class="sc-code" id="share-code"></div>
+<p class="sc-name" id="share-name"></p>
+<p class="sc-aruaru" id="share-aruaru"></p>
+<div class="sc-axes" id="share-axes"></div>
+</div>
+<p class="share-caption">このカードをスクショして、結果をシェアしよう</p>
 
 <div class="result-actions">
 <button class="btn-primary" id="btn-copy" type="button">結果をコピーする</button>
@@ -582,7 +807,7 @@ html { scroll-behavior: auto;}
 </section>
 
 <footer id="page-footer">
-<p>16タイプ診断 — 結果は自己理解のヒントとしてお楽しみください。</p>
+<p>16タイプクラス診断 — 結果は自己理解のヒントとしてお楽しみください。</p>
 </footer>
 </main>
 
@@ -590,6 +815,7 @@ html { scroll-behavior: auto;}
 <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-code">
 <div class="modal-head">
 <div>
+<img class="char-modal" id="modal-char" alt="" />
 <div class="code" id="modal-code"></div>
 <p class="tname" id="modal-name"></p>
 <p id="modal-en"></p>
@@ -598,6 +824,7 @@ html { scroll-behavior: auto;}
 <button class="btn-close" id="btn-modal-close" type="button" aria-label="閉じる">✕</button>
 </div>
 <p id="modal-desc"></p>
+<div class="modal-aruaru" id="modal-aruaru"></div>
 <h4>強み</h4>
 <ul id="modal-strengths"></ul>
 <h4>気をつけたいところ</h4>
@@ -613,166 +840,156 @@ html { scroll-behavior: auto;}
 "use strict";
 
 /* ================= data =================
-   軸1 B Bright（陽キャ） / Q Quiet（隠キャ）
-   軸2 A Arts（文系）     / S Science（理系）
-   軸3 P Planner（計画的）/ I Improviser（突発的）
-   軸4 D Director（指示出し）/ E Executor（指示受け）
+   軸1 E Extraversion（外向性） / I Introversion（内向性）
+   軸2 F Feeling（感情型）      / T Thinking（論理型）
+   軸3 J Judging（判断型）      / P Perceiving（知覚型）
+   軸4 C Challenge（挑戦型）    / S Stable（安定型）
 */
 var GROUPS = {
-ba: { label: "陽キャ × 文系", desc: "Bright Arts — 人と物語で場を温める" },
-bs: { label: "陽キャ × 理系", desc: "Bright Science — 明るく、合理的に動く" },
-qa: { label: "隠キャ × 文系", desc: "Quiet Arts — 静かな世界で言葉と物語を育てる" },
-qs: { label: "隠キャ × 理系", desc: "Quiet Science — 静かに仕組みを極める" }
+ef: { label: "外向性 × 感情型", desc: "Extraversion × Feeling — 人と心で場を動かす" },
+et: { label: "外向性 × 論理型", desc: "Extraversion × Thinking — 明るく、合理的に動く" },
+if: { label: "内向性 × 感情型", desc: "Introversion × Feeling — 静かな世界で心と言葉を育てる" },
+it: { label: "内向性 × 論理型", desc: "Introversion × Thinking — 静かに仕組みを極める" }
 };
 
 var TYPES = {
-BAPD: { group: "ba", name: "文化祭の実行委員長", en: "The Festival Director", catch: "みんなを巻き込んで、計画通りに盛り上げる",
-desc: "明るく社交的で、言葉や物語の力で人を動かすのが得意なタイプ。イベントや集まりでは自然と中心にいて、段取りを組んで役割を振り、全体を楽しい方向へ引っ張っていきます。盛り上げ役と進行役を同時にこなせる、場づくりの達人です。",
+EFJC: { group: "ef", name: "文化祭の実行委員長", en: "The Festival Lead", catch: "みんなを巻き込んで、計画通りに盛り上げる",
+desc: "明るく社交的で、言葉や物語の力で人を動かすのが得意なタイプ。文化祭やクラスの行事では自然と中心にいて、段取りを組んで役割を決め、新しい企画で全体を楽しい方向へ引っ張っていきます。盛り上げ役と進行役を同時にこなせる、クラスづくりの達人です。",
 strengths: ["場を盛り上げながら進行も管理できる", "人の得意を見抜いて役割を配分できる", "締め切りから逆算して準備を進められる"],
 watch: ["仕切りすぎて、周りが疲れてしまうことも", "計画通りにいかないとイライラしがち"],
-env: "イベント運営・広報・チームリーダーなど、人を巻き込んで形にする場で力を発揮します。"},
-BAPE: { group: "ba", name: "頼れる盛り上げサポーター", en: "The Cheerful Organizer", catch: "明るく支えて、準備は抜かりなく",
+env: "文化祭実行委員・生徒会・クラスのリーダーなど、人を巻き込んで形にする場で力を発揮します。",
+aruaru: "「打ち上げの幹事」も、気づけば自分がやっている"},
+EFJS: { group: "ef", name: "頼れる盛り上げサポーター", en: "The Cheerful Organizer", catch: "明るく支えて、準備は抜かりなく",
 desc: "人の中にいることで元気になり、表現や会話を楽しむタイプ。前に出て仕切るより、決まった役割をきっちりこなしながら場の空気を温めるのが得意です。準備が丁寧で気配りもできるので、「いてくれると安心する」と頼られがちです。",
 strengths: ["準備の丁寧さと気配りを両立できる", "場の空気を読んでフォローに入れる", "約束や段取りをきちんと守れる"],
-watch: ["自分の希望を後回しにしてしまいがち", "指示が曖昧だと不安になりやすい"],
-env: "接客・調整役・イベント運営スタッフなど、人と関わりながら支える役割に向いています。"},
-BAID: { group: "ba", name: "ノリで引っ張るムードメーカー", en: "The Spark Leader", catch: "思いついたら即行動、みんなを巻き込む",
-desc: "明るく表現豊かで、思いついた企画をその場のノリで立ち上げてしまうタイプ。計画より勢い、考えるよりまず動く。その熱量に周りも巻き込まれて、気づけば場の中心で仕切っています。退屈が一番の敵です。",
+watch: ["自分の希望を後回しにしてしまいがち", "決まった流れが変わると不安になりやすい"],
+env: "文化祭の裏方・クラスの係・部活のマネージャーなど、人と関わりながら支える役割に向いています。",
+aruaru: "準備は完璧なのに、本番で自分の出番を忘れる"},
+EFPC: { group: "ef", name: "ノリで引っ張るムードメーカー", en: "The Spark Leader", catch: "思いついたら即行動、みんなを巻き込む",
+desc: "明るく表現豊かで、思いついた企画をその場のノリで立ち上げてしまうタイプ。計画より勢い、考えるよりまず動く。その熱量に周りも巻き込まれて、気づけば新しい企画の中心で仕掛けています。退屈が一番の敵です。",
 strengths: ["瞬発力と、人を巻き込む熱量", "アイデアを次々に生み出せる", "沈んだ空気を一気に変えられる"],
 watch: ["飽きっぽく、後片付けや仕上げが苦手", "勢いで周りを振り回してしまうことも"],
-env: "企画・配信・イベント・営業など、自由で刺激のある場で真価を発揮します。"},
-BAIE: { group: "ba", name: "自由なエンタメ担当", en: "The Free Entertainer", catch: "楽しそうな方へ、みんなと一緒に飛び込む",
+env: "文化祭の企画・応援団・クラスのレク係など、自由で刺激のある場で真価を発揮します。",
+aruaru: "「とりあえずやってみよう」が口ぐせ"},
+EFPS: { group: "ef", name: "自由なエンタメ担当", en: "The Free Entertainer", catch: "楽しそうな方へ、みんなと一緒に飛び込む",
 desc: "明るく感性豊かで、その場のノリと直感で動くタイプ。自分から仕切るより、誰かの企画に乗って場を盛り上げるのが得意で、いるだけで空気が明るくなります。縛られるのは苦手で、自由な環境ほど輝きます。",
 strengths: ["場を明るくする存在感", "変化に柔軟に適応できる", "人の気持ちに寄り添う共感力"],
-watch: ["継続や締め切りの管理が苦手", "楽しさに流されて後回しが増えることも"],
-env: "接客・エンタメ・自由度の高いチームなど、人と関わりながら自由に動ける環境に向いています。"},
-BSPD: { group: "bs", name: "段取り上手な司令塔", en: "The Bright Strategist", catch: "明るく仕切って、合理的に勝ちにいく",
-desc: "社交的でありながら頭の中は理系で、数字や仕組みに基づいて判断するタイプ。計画を立てて人に指示を出し、効率よく目標へ進めていくのが得意です。明るさと合理性を併せ持つので、頼れるリーダーとして見られがちです。",
+watch: ["継続や締め切りの管理が苦手", "楽しさに流れて宿題が後回しになることも"],
+env: "軽音楽部・演劇部・自由度の高いクラス活動など、人と関わりながら自由に動ける環境に向いています。",
+aruaru: "テスト前日に「やばい、楽しみ」と思っている"},
+ETJC: { group: "et", name: "段取り上手な司令塔", en: "The Cheerful Strategist", catch: "明るく仕切って、合理的に勝ちにいく",
+desc: "社交的でありながら頭の中は論理的で、数字や仕組みに基づいて判断するタイプ。計画を立てて、みんなを新しい目標へ引っ張っていくのが得意です。明るさと合理性を併せ持つので、頼れるリーダーとして見られがちです。",
 strengths: ["合理的な段取りで物事を進められる", "決断が速く、推進力がある", "分かりやすく説明して人を動かせる"],
-watch: ["効率を優先して、人の感情を置き去りにすることも", "強引に見えて周りが萎縮する場合がある"],
-env: "プロジェクトリーダー・運営・マネジメントなど、責任を持って仕切る場で力を発揮します。"},
-BSPE: { group: "bs", name: "頼れる実務エース", en: "The Dependable Ace", catch: "明るく確実、任された仕事はきっちり仕上げる",
-desc: "人当たりが良く社交的で、理系的な正確さと計画性を持つタイプ。役割や目標を与えられると、段取りを組んで確実に仕上げていきます。明るさと信頼性を両立しているので、現場のエースとして重宝されます。",
+watch: ["効率を優先して、人の気持ちを置き去りにすることも", "強引に見えて周りが萎縮する場合がある"],
+env: "生徒会長・文化祭の統括・部活のキャプテンなど、責任を持って仕切る場で力を発揮します。",
+aruaru: "修学旅行のしおりを作るのが一番楽しい"},
+ETJS: { group: "et", name: "頼れる実務エース", en: "The Dependable Ace", catch: "明るく確実、任されたことはきっちり仕上げる",
+desc: "人当たりが良く社交的で、論理的な正確さと計画性を持つタイプ。役割や目標を与えられると、段取りを組んで確実に仕上げていきます。明るさと信頼性を両立しているので、クラスのエースとして重宝されます。",
 strengths: ["正確さと社交性を両立できる", "計画通りに実行する力", "トラブル時も冷静に対応できる"],
-watch: ["指示待ちになりがちで、自分から決めるのが遅れることも", "想定外の変化球への対応に時間がかかる"],
-env: "技術サポート・運用・品質管理・調整業務など、正確さが求められる現場で輝きます。"},
-BSID: { group: "bs", name: "ひらめきで攻める開拓者", en: "The Bold Pioneer", catch: "思いついたら即実験、周りを巻き込んで進む",
-desc: "明るく好奇心旺盛で、仕組みや新しい技術に惹かれるタイプ。思いついたら計画より先に試してみて、その勢いで周りも巻き込んでいきます。起業家気質で、誰もやっていないことに挑むのが大好きです。",
+watch: ["受け身になりがちで、自分から決めるのが遅れることも", "想定外の変化球への対応に時間がかかる"],
+env: "学級委員・図書委員・部活の副キャプテンなど、正確さが求められる役割で輝きます。",
+aruaru: "「任せて」と言われたら、もう頭の中で段取りができている"},
+ETPC: { group: "et", name: "ひらめきで攻める開拓者", en: "The Bold Pioneer", catch: "思いついたら即実験、周りを巻き込んで進む",
+desc: "明るく好奇心旺盛で、仕組みや新しい技術に惹かれるタイプ。思いついたら計画より先に試してみて、その勢いで周りも巻き込んでいきます。誰もやっていないことに挑むのが大好きです。",
 strengths: ["行動力と実験精神", "その場で機転を利かせられる", "人を巻き込んで流れを作れる"],
 watch: ["後先を考えず突っ走ってしまうことも", "継続や細かい管理が苦手"],
-env: "新規事業・開発・営業・スタートアップなど、変化と挑戦のある環境に向いています。"},
-BSIE: { group: "bs", name: "フットワーク軽い解決屋", en: "The Quick Fixer", catch: "呼ばれたらすぐ駆けつけ、その場で直す",
-desc: "明るく社交的で、機械や仕組みに強いタイプ。計画を立てるより、その場で状況を見て即座に対応するのが得意です。指示を受けて現場に駆けつけ、問題をサッと解決する姿は、周りから頼りにされます。",
+env: "科学部・ロボット部・パソコン部など、変化と挑戦のある活動に向いています。",
+aruaru: "「これ、試してみたい」が週に3回はある"},
+ETPS: { group: "et", name: "フットワーク軽い解決屋", en: "The Quick Fixer", catch: "呼ばれたらすぐ駆けつけ、その場で直す",
+desc: "明るく社交的で、機械や仕組みに強いタイプ。計画を立てるより、その場で状況を見て即座に対応するのが得意です。声がかかれば現場に駆けつけ、問題をサッと解決する姿は、周りから頼りにされます。",
 strengths: ["現場での即応力とフットワーク", "仕組みを理解する技術的センス", "人当たりが良く、頼まれごとを引き受けやすい"],
-watch: ["長期計画や地道な継続作業が苦手", "記録や報告を後回しにしがち"],
-env: "現場サポート・修理・イベント技術など、手を動かしてすぐ成果が見える場で力を発揮します。"},
-QAPD: { group: "qa", name: "静かに全体を描く演出家", en: "The Quiet Director", catch: "表に出ず、物語と段取りで場を動かす",
-desc: "一人の時間を大切にし、言葉や物語の世界に深く没頭するタイプ。表立って騒ぐことは少なくても、頭の中では全体の構成や段取りを描いていて、少人数の場では静かに方向を決めていきます。影の演出家のような存在です。",
+watch: ["長期計画や地道な継続作業が苦手", "記録や連絡を後回しにしがち"],
+env: "運動部のマネージャー・放送委員・文化祭の技術係など、手を動かしてすぐ成果が見える場で力を発揮します。",
+aruaru: "「ちょっと見てみるね」で大体直してしまう"},
+IFJC: { group: "if", name: "静かに全体を描く演出家", en: "The Silent Showrunner", catch: "表に出ず、物語と段取りで場を動かす",
+desc: "一人の時間を大切にし、言葉や物語の世界に深く没頭するタイプ。表立って騒ぐことは少なくても、頭の中では全体の構成や段取りを描いていて、少人数の場では静かに方向を示していきます。影の演出家のような存在です。",
 strengths: ["構成力と文章力で全体を設計できる", "先を読んで段取りを組める", "少人数の場で落ち着いてリードできる"],
 watch: ["大人数の場では消耗しやすい", "考えすぎて発信や着手が遅れることも"],
-env: "企画・編集・執筆、少人数プロジェクトなど、静かに集中できる環境で力を発揮します。"},
-QAPE: { group: "qa", name: "丁寧な言葉の職人", en: "The Careful Wordsmith", catch: "静かに、正確に、言葉を磨いて支える",
-desc: "穏やかで内向的、言葉や文章を扱うことが得意なタイプ。計画的に準備し、指示されたことを丁寧に正確に仕上げていきます。目立つことは少なくても、その丁寧さが周りの信頼を集めています。",
+env: "演劇部・放送部・文芸部の裏方、少人数の企画など、静かに集中できる環境で力を発揮します。",
+aruaru: "頭の中ではもう完成しているのに、口に出すのは最後"},
+IFJS: { group: "if", name: "丁寧な言葉の職人", en: "The Careful Wordsmith", catch: "静かに、正確に、言葉を磨いて支える",
+desc: "穏やかで内向的、言葉や文章を扱うことが得意なタイプ。前もって準備し、決まったことを丁寧に正確に仕上げていきます。目立つことは少なくても、その丁寧さが周りの信頼を集めています。",
 strengths: ["丁寧さと正確さ", "文章を読み解く力", "地道な作業を続けられる継続力"],
 watch: ["自己主張が弱く、希望を言い出せないことも", "急な変更や想定外の事態が苦手"],
-env: "編集補助・事務・図書・サポート業務など、静かで安定した環境に向いています。"},
-QAID: { group: "qa", name: "ひらめき型の世界観ビルダー", en: "The Visionary Creator", catch: "一人の世界から、独自の物語を打ち出す",
-desc: "一人の世界に没頭し、感性とひらめきで創作するタイプ。計画より気分とインスピレーションで動き、自分の世界観やビジョンで少人数の仲間を引っ張っていきます。サークルや創作活動の主宰者タイプです。",
+env: "図書委員・文芸部・学級の書記など、静かで安定した役割に向いています。",
+aruaru: "クラスの連絡ノートの字が一番きれい"},
+IFPC: { group: "if", name: "ひらめき型の世界観ビルダー", en: "The Visionary Creator", catch: "一人の世界から、独自の物語を打ち出す",
+desc: "一人の世界に没頭し、感性とひらめきで創作するタイプ。計画より気分とインスピレーションで動き、自分の世界観やビジョンで仲間を引っ張っていきます。部活や創作活動の中心になるタイプです。",
 strengths: ["独自の世界観と表現力", "好きなことへの没頭力", "ビジョンを示して人を惹きつけられる"],
 watch: ["気分に左右されて締め切りが不安定になりがち", "説明が不足して、意図が伝わらないことも"],
-env: "創作・ゲーム制作・サークル活動など、自分の世界観を形にできる場で輝きます。"},
-QAIE: { group: "qa", name: "感性豊かなマイペース派", en: "The Gentle Dreamer", catch: "好きなものに没頭し、自分のペースで味わう",
+env: "美術部・漫画研究部・ゲーム制作など、自分の世界観を形にできる場で輝きます。",
+aruaru: "夜中に急にアイデアが降りてきて、メモが止まらない"},
+IFPS: { group: "if", name: "感性豊かなマイペース派", en: "The Gentle Dreamer", catch: "好きなものに没頭し、自分のペースで味わう",
 desc: "静かで感受性が豊か、物語や音楽、好きなものに深く浸るタイプ。その場の気分やノリで動き、自分から仕切るより穏やかに協力するのが得意です。争いを好まず、自分のペースを守れる環境で一番力を発揮します。",
 strengths: ["豊かな感性と共感力", "好きなものへの熱量", "柔軟で、人の価値観を受け入れられる"],
 watch: ["計画や締め切りの管理が苦手", "自分の意見を言えずに抱え込むことも"],
-env: "創作補助・穏やかな職場・趣味のコミュニティなど、無理なく過ごせる環境に向いています。"},
-QSPD: { group: "qs", name: "静かな戦略家", en: "The Quiet Strategist", catch: "一人で設計し、最短ルートを指示する",
-desc: "一人の時間に集中し、仕組みや論理を分析するのが得意なタイプ。計画を緻密に立て、少人数やオンラインの場では的確に指示を出して全体を動かします。騒がず、結果で示すタイプのリーダーです。",
+env: "合唱部・軽音楽部・趣味の友達との時間など、無理なく過ごせる環境に向いています。",
+aruaru: "好きな曲を聴くと、世界がちょっとだけ優しく見える"},
+ITJC: { group: "it", name: "静かな戦略家", en: "The Silent Strategist", catch: "一人で設計し、最短ルートを示す",
+desc: "一人の時間に集中し、仕組みや論理を分析するのが得意なタイプ。計画を緻密に立て、少人数の場では的確に方向を示して全体を動かします。騒がず、結果で示すタイプのリーダーです。",
 strengths: ["分析力と設計力", "合理的な意思決定", "深く集中して考え抜ける"],
-watch: ["感情面への配慮が不足しがち", "完璧を求めすぎて着手が遅れることも"],
-env: "開発リード・分析・設計・研究など、裁量を持って集中できる環境で力を発揮します。"},
-QSPE: { group: "qs", name: "正確無比な実務家", en: "The Precise Specialist", catch: "静かに、正確に、任された仕事を積み上げる",
-desc: "穏やかで内向的、論理と正確さを大切にするタイプ。手順を守って計画的に進め、指示されたことを確実に仕上げていきます。派手さはなくても、「任せて安心」と言われる信頼の厚さが武器です。",
+watch: ["気持ちの面への配慮が不足しがち", "完璧を求めすぎて着手が遅れることも"],
+env: "将棋部・数学部・パソコン部の作戦担当など、裁量を持って集中できる環境で力を発揮します。",
+aruaru: "「最短ルート」を考えるのが趣味みたいなもの"},
+ITJS: { group: "it", name: "正確無比な実務家", en: "The Precise Specialist", catch: "静かに、正確に、任されたことを積み上げる",
+desc: "穏やかで内向的、論理と正確さを大切にするタイプ。手順を守って着実に進め、決まったことを確実に仕上げていきます。派手さはなくても、「任せて安心」と言われる信頼の厚さが武器です。",
 strengths: ["正確さと信頼性", "集中力と継続力", "手順の無駄に気づいて改善できる"],
 watch: ["変化への対応に時間がかかる", "相談や自己主張が遅れがち"],
-env: "開発・運用・経理・品質管理など、正確さと安定が求められる仕事に向いています。"},
-QSID: { group: "qs", name: "孤高の実験家", en: "The Lone Experimenter", catch: "思いついたら一人で試し、結果で示す",
+env: "会計・書記・図書委員など、正確さと安定が求められる役割に向いています。",
+aruaru: "チェックリストを消化するのが快感"},
+ITPC: { group: "it", name: "孤高の実験家", en: "The Lone Experimenter", catch: "思いついたら一人で試し、結果で示す",
 desc: "一人の世界で好奇心の赴くままに実験を繰り返すタイプ。計画より「まず試す」が信条で、自分のやり方で進めながら、結果が出れば周りも自然とついてきます。独立心が強く、型にはめられることを嫌います。",
 strengths: ["実験精神と技術力", "独立心が強く、自分の判断を貫ける", "難題を突破する問題解決力"],
 watch: ["進捗の共有や報告が不足しがち", "興味のないことにはなかなか動けない"],
-env: "研究開発・個人開発・専門技術職など、自由に試せる環境で真価を発揮します。"},
-QSIE: { group: "qs", name: "マイペースな技術屋", en: "The Calm Technician", catch: "静かに手を動かし、その場で問題を解決する",
-desc: "静かで観察力があり、物事の仕組みを理解して手を動かすのが得意なタイプ。長期の計画より、その場の状況に合わせて柔軟に対応します。指示を受けて黙々と問題を解決する姿は、現場で頼りにされます。",
+env: "科学部・ロボット部・個人の自由研究など、自由に試せる環境で真価を発揮します。",
+aruaru: "「まず試す」が信条。説明書はあとで読む"},
+ITPS: { group: "it", name: "マイペースな技術屋", en: "The Calm Technician", catch: "静かに手を動かし、その場で問題を解決する",
+desc: "静かで観察力があり、物事の仕組みを理解して手を動かすのが得意なタイプ。長期の計画より、その場の状況に合わせて柔軟に対応します。声がかかれば黙々と問題を解決する姿は、クラスや部活で頼りにされます。",
 strengths: ["トラブル時の冷静な対応力", "仕組みを理解する技術的センス", "無駄のない合理的な動き"],
-watch: ["長期計画や約束事の管理が苦手", "感情表現が少なく、誤解されやすい"],
-env: "技術サポート・修理・開発・現場対応など、裁量があり手を動かせる環境に向いています。"}
+watch: ["長期計画や約束事の管理が苦手", "気持ちの表現が少なく、誤解されやすい"],
+env: "パソコン部・放送委員・文化祭の機材係など、裁量があり手を動かせる環境に向いています。",
+aruaru: "困った人がいると、黙って直して去っていく"}
 };
-var ORDER = ["BAPD","BAPE","BAID","BAIE","BSPD","BSPE","BSID","BSIE",
-"QAPD","QAPE","QAID","QAIE","QSPD","QSPE","QSID","QSIE"];
+var ORDER = ["EFJC","EFJS","EFPC","EFPS","ETJC","ETJS","ETPC","ETPS",
+"IFJC","IFJS","IFPC","IFPS","ITJC","ITJS","ITPC","ITPS"];
 
 /* pole: [letter, English, 日本語, 説明] */
 var AXES = [
-{ key: "BQ", title: "キャラの向き", first: ["B", "Bright", "陽キャ", "人の中で場を明るくする"],
-second: ["Q", "Quiet", "隠キャ", "一人の世界で静かに充電する"]},
-{ key: "AS", title: "得意な頭の使い方", first: ["A", "Arts", "文系", "言葉・物語・人の気持ちを扱う"],
-second: ["S", "Science", "理系", "論理・仕組み・数字を扱う"]},
-{ key: "PI", title: "動き出し方", first: ["P", "Planner", "計画的", "準備してから動く"],
-second: ["I", "Improviser", "突発的", "その場のノリで即興で動く"]},
-{ key: "DE", title: "チームでの役割", first: ["D", "Director", "指示出し", "決めて、仕切って、振っていく"],
-second: ["E", "Executor", "指示受け", "受けて、確実に実行していく"]}
+{ key: "EI", title: "人との向き合い方", first: ["E", "Extraversion", "外向性", "人と関わることで元気になる"],
+second: ["I", "Introversion", "内向性", "一人の時間で静かに充電する"]},
+{ key: "FT", title: "判断の基準", first: ["F", "Feeling", "感情型", "人や気持ちを基準に考える"],
+second: ["T", "Thinking", "論理型", "論理や仕組みを基準に考える"]},
+{ key: "JP", title: "進め方", first: ["J", "Judging", "判断型", "計画や秩序を大切にする"],
+second: ["P", "Perceiving", "知覚型", "柔軟に、その場に合わせる"]},
+{ key: "CS", title: "変化への向き合い方", first: ["C", "Challenge", "挑戦型", "新しいことや変化を求める"],
+second: ["S", "Stable", "安定型", "今のやり方や安定を大切にする"]}
 ];
 
-/* axis: BQ/AS/PI/DE, dir: +1 = agree leans to first letter, -1 = second */
-var QUESTIONS_BY_AXIS = {
-BQ: [
-["休み時間や集まりでは、自然と人の輪の中心にいることが多い。", 1],
-["昼休みなどは、一人で動画を見たり静かに過ごす方が落ち着く。", -1],
-["初対面の相手でも、ノリで話しかけてすぐ打ち解けられる。", 1],
-["大人数の飲み会やイベントより、少人数でまったりする方が好きだ。", -1],
-["場が静かになると、つい自分から話題を振って盛り上げたくなる。", 1],
-["人前で注目されるより、端っこで観察している方が気が楽だ。", -1],
-["友達とワイワイ騒ぐ時間が、元気の源になっている。", 1],
-["一人の世界に没頭する趣味の時間がないと、物足りなく感じる。", -1]
-],
-AS: [
-["国語や歴史など、言葉や人の物語を扱う科目が好きだった。", 1],
-["数学や理科など、答えがはっきり決まる科目の方が好きだった。", -1],
-["本や映画の感想を、言葉にして語り合うのが好きだ。", 1],
-["ものごとは、数字やデータで裏付けがあると安心する。", -1],
-["正解が一つに決まらない問いについて考えるのが面白い。", 1],
-["仕組みや原理を理解して、効率よく解くことに快感がある。", -1],
-["文章を書いたり、自分の考えを表現したりすることに抵抗がない。", 1],
-["機械やアプリの仕組みが気になって、つい調べたくなる。", -1]
-],
-PI: [
-["旅行や遊びの予定は、事前にしっかり決めておきたい。", 1],
-["予定はその場のノリで決める方が楽しい。", -1],
-["締め切りから逆算して、早めに進めておくと安心する。", 1],
-["思いついたら、計画を立てるより先にまず動いてみる。", -1],
-["買い物は、リストを作ってから行くことが多い。", 1],
-["予定が急に変わっても、むしろワクワクする。", -1],
-["持ち物や準備は、前日に揃えておくタイプだ。", 1],
-["ギリギリになってからの方が、集中力が出る。", -1]
-],
-DE: [
-["グループでは、自然と「じゃあこうしよう」と仕切る役になる。", 1],
-["役割を決めてもらえると、安心して動ける。", -1],
-["人に作業を振ったり、段取りを指示するのが得意だ。", 1],
-["指示されたことを正確にこなすことに、やりがいを感じる。", -1],
-["自分が決めた方向でみんなが動くと、気持ちがいい。", 1],
-["自分から仕切るより、サポート役の方が向いていると思う。", -1],
-["決まっていないことがあると、つい自分で決めて進めたくなる。", 1],
-["リーダーが決めた方針には、まず乗って動く方だ。", -1]
-]
-};
-/* interleave axes so the quiz feels varied: BQ, AS, PI, DE, BQ,... */
-var QUESTIONS = [];
-for (var i = 0; i < 8; i++) {
-["BQ", "AS", "PI", "DE"].forEach(function (axis) {
-var q = QUESTIONS_BY_AXIS[axis][i];
-QUESTIONS.push({ text: q[0], axis: axis, dir: q[1]});
-});
-}
+/* 各質問はちょうど2つの軸に効く。loads: [[軸, 方向], [軸, 方向]]
+   方向 +1 = 同意するほど第一極（E/F/J/C）寄り、-1 = 第二極（I/T/P/S）寄り。
+   20問 × 2軸 = 40割り当てで、各軸ちょうど10回（+5/-5）。 */
+var QUESTIONS = [
+{ text: "知らない人と話すとき、相手の気持ちがなんとなく伝わってくる。", loads: [["EI", 1], ["FT", 1]] },
+{ text: "急に空いた休みの日、とりあえず外に出てみたくなる。", loads: [["EI", 1], ["JP", -1]] },
+{ text: "物語の結末が予想通りだと、少し物足りなく感じる。", loads: [["FT", -1], ["JP", -1]] },
+{ text: "新しい趣味を始めるとき、道具や本をまず揃えたくなる。", loads: [["JP", 1], ["CS", 1]] },
+{ text: "初めての場所に行くと、知らない道をあえて歩いてみたくなる。", loads: [["EI", 1], ["CS", 1]] },
+{ text: "新しいゲームやアプリが出ると、まず仕組みを確かめたくなる。", loads: [["FT", -1], ["CS", 1]] },
+{ text: "一人で映画を見ていると、登場人物の気持ちに深く入り込んでしまう。", loads: [["EI", -1], ["FT", 1]] },
+{ text: "一人で過ごす休みの日は、前もって何をするか決めておきたい。", loads: [["EI", -1], ["JP", 1]] },
+{ text: "誰かの話を聞くとき、話の筋道より、その人の気持ちが気になる。", loads: [["FT", 1], ["JP", -1]] },
+{ text: "いつもと違う道で帰ると、なんだか得した気分になる。", loads: [["JP", -1], ["CS", 1]] },
+{ text: "一人でいるときほど、慣れたことをするのが好きだ。", loads: [["EI", -1], ["CS", -1]] },
+{ text: "今のやり方がうまくいっているなら、わざわざ変えなくていいと思う。", loads: [["FT", -1], ["CS", -1]] },
+{ text: "友達の悩みを聞くと、解決策より先に「大変だったね」と言いたくなる。", loads: [["EI", 1], ["FT", 1]] },
+{ text: "人と会う約束があると、前日から何を話すか考えてしまう。", loads: [["EI", 1], ["JP", 1]] },
+{ text: "予定が崩れたとき、まず「どう立て直すか」を考えてしまう。", loads: [["FT", -1], ["JP", 1]] },
+{ text: "やることが決まっていると、安心して取りかかれる。", loads: [["JP", 1], ["CS", -1]] },
+{ text: "大勢の集まりより、いつものメンバーでいつもの場所にいる方が楽しい。", loads: [["EI", -1], ["CS", -1]] },
+{ text: "誰かに感動する話を聞いても、自分の考えはあまり変わらない。", loads: [["FT", 1], ["CS", -1]] },
+{ text: "一人でいるとき、誰かに言われた一言の裏にある意味を考えてしまう。", loads: [["EI", -1], ["FT", -1]] },
+{ text: "決まった予定がない日ほど、思いつきで新しいことを試したくなる。", loads: [["JP", -1], ["CS", 1]] }
+];
 
 /* ================= helpers ================= */
 function $(id) { return document.getElementById(id);}
@@ -782,6 +999,15 @@ if (cls) n.className = cls;
 if (text != null) n.textContent = text;
 return n;
 }
+function charPath(code) { return "assets/characters/" + code.toLowerCase() + ".png"; }
+function charImg(code, cls) {
+var img = document.createElement("img");
+img.src = charPath(code);
+img.alt = TYPES[code].name + "のキャラクター";
+img.className = cls;
+img.onerror = function () { this.style.display = "none"; };
+return img;
+}
 var toastTimer = null;
 function toast(msg) {
 var t = $("toast");
@@ -789,6 +1015,39 @@ t.textContent = msg;
 t.classList.add("show");
 clearTimeout(toastTimer);
 toastTimer = setTimeout(function () { t.classList.remove("show");}, 2600);
+}
+
+/* ================= compatibility =================
+   相性の合う3タイプ: E/I と J/P が同じで、F/T か C/S が違うもの
+     （F/Tだけ違う / C/Sだけ違う / 両方違う）
+   相性の合わない3タイプ: E/I と J/P が両方違い、さらに1軸以上違うもの
+     （E/I・F/T・J/Pが違う / E/I・J/P・C/Sが違う / 4軸すべて違う） */
+function diffAxes(a, b) {
+var d = [];
+for (var i = 0; i < 4; i++) if (a[i] !== b[i]) d.push(i);
+return d;
+}
+var COMPAT_REASONS = {
+"1": "感じ方・考え方の違いが、ちょうどいい刺激になる",
+"3": "挑む勢いと落ち着いた支えが、いいバランスになる",
+"1,3": "ノリはぴったり合うのに、考え方と進め方が補い合う",
+"0,1,2": "話すペースも考え方も進め方も真逆で、すれ違いやすい",
+"0,2,3": "向いている方向も進め方も違いすぎて、ペースが合いにくい",
+"0,1,2,3": "何から何まで真逆。分かり合うには時間がかかる"
+};
+function compatLists(code) {
+var good = [], bad = [];
+ORDER.forEach(function (other) {
+if (other === code) return;
+var d = diffAxes(code, other);
+var key = d.join(",");
+if (COMPAT_REASONS[key]) {
+var item = { code: other, reason: COMPAT_REASONS[key] };
+if (d.indexOf(0) === -1 && d.indexOf(2) === -1) good.push(item);
+else bad.push(item);
+}
+});
+return { good: good, bad: bad };
 }
 
 /* ================= static rendering ================= */
@@ -830,7 +1089,7 @@ var myType = null;
 function renderTypeGroups() {
 var box = $("type-groups");
 box.innerHTML = "";
-["ba", "bs", "qa", "qs"].forEach(function (g) {
+["ef", "et", "if", "it"].forEach(function (g) {
 var block = el("div", "group-block");
 var head = el("div", "group-head");
 head.appendChild(el("span", "group-dot dot-" + g));
@@ -844,6 +1103,7 @@ var card = el("button", "type-card c-" + g + (code === myType ? " is-mine" : "")
 card.type = "button";
 card.setAttribute("aria-label", code + " " + t.name + "の説明を見る");
 if (code === myType) card.appendChild(el("span", "mine-tag", "あなたのタイプ"));
+card.appendChild(charImg(code, "char-mini"));
 card.appendChild(el("div", "code", code));
 card.appendChild(el("div", "tname", t.name));
 card.appendChild(el("div", "ten", t.en));
@@ -869,10 +1129,16 @@ lastFocus = document.activeElement;
 var codeEl = $("modal-code");
 codeEl.textContent = code;
 codeEl.style.color = "var(--" + t.group + ")";
+var img = $("modal-char");
+img.src = charPath(code);
+img.alt = t.name + "のキャラクター";
+img.style.display = "";
+img.onerror = function () { this.style.display = "none"; };
 $("modal-name").textContent = t.name;
 $("modal-en").textContent = t.en;
 $("modal-catch").textContent = t.catch + "（" + GROUPS[t.group].label + "）";
 $("modal-desc").textContent = t.desc;
+$("modal-aruaru").textContent = "あるある: " + t.aruaru;
 fillList("modal-strengths", t.strengths);
 fillList("modal-watch", t.watch);
 $("modal-env").textContent = t.env;
@@ -891,122 +1157,199 @@ document.addEventListener("keydown", function (e) {
 if (e.key === "Escape" && !$("modal-backdrop").hidden) closeModal();
 });
 
-/* ================= quiz ================= */
+/* ================= quiz =================
+   10問を1ページにまとめて表示し、選択しても遷移しない。
+   ページ内の全問に答えてから「次の10問へ」/「結果を見る」で進む。 */
+var PAGE_SIZE = 10;
 var answers = new Array(QUESTIONS.length).fill(null);
-var current = 0;
-var advancing = false;
+var page = 0;
+/* value は (回答-4): 7段階の1..7 → +3..-3 */
 var SCALE = [
-{ value: 2, cls: "s2", label: "とてもそう思う"},
+{ value: 3, cls: "s3", label: "とてもそう思う"},
+{ value: 2, cls: "s2", label: "そう思う"},
 { value: 1, cls: "s1", label: "ややそう思う"},
 { value: 0, cls: "s0", label: "どちらともいえない"},
 { value: -1, cls: "sm1", label: "ややそう思わない"},
-{ value: -2, cls: "sm2", label: "まったくそう思わない"}
+{ value: -2, cls: "sm2", label: "そう思わない"},
+{ value: -3, cls: "sm3", label: "まったくそう思わない"}
 ];
-function renderScale() {
-var scale = $("scale");
-scale.innerHTML = "";
-SCALE.forEach(function (s) {
-var b = el("button", "scale-btn " + s.cls);
-b.type = "button";
-b.setAttribute("aria-label", s.label);
-b.dataset.value = s.value;
-b.addEventListener("click", function () { answer(s.value);});
-scale.appendChild(b);
-});
-}
+function pageCount() { return Math.ceil(QUESTIONS.length / PAGE_SIZE); }
+function pageStart() { return page * PAGE_SIZE; }
+function pageEnd() { return Math.min(pageStart() + PAGE_SIZE, QUESTIONS.length); }
 function showScreen(name) {
 $("screen-start").hidden = name !== "start";
 $("screen-quiz").hidden = name !== "quiz";
 $("screen-result").hidden = name !== "result";
 $("types-section").hidden = name === "quiz";
 $("page-footer").hidden = name === "quiz";
-window.scrollTo({ top: 0, behavior: "auto"});
+window.scrollTo({ top: 0, behavior: "instant"});
 }
-function showQuestion(idx) {
-current = idx;
-var q = QUESTIONS[idx];
-$("q-now").textContent = idx + 1;
+function updateProgress() {
 var answered = answers.filter(function (a) { return a !== null;}).length;
 $("progress-fill").style.width = (answered / QUESTIONS.length * 100) + "%";
 $("progress").setAttribute("aria-valuenow", answered);
-$("q-text").textContent = q.text;
-var card = $("q-card");
-card.classList.remove("swap");
-void card.offsetWidth;
-card.classList.add("swap");
-var btns = $("scale").children;
+var remaining = 0;
+for (var i = pageStart(); i < pageEnd(); i++) if (answers[i] === null) remaining++;
+$("quiz-remaining").textContent = remaining === 0 ? "回答完了" : "あと" + remaining + "問";
+}
+function markSelected(card, idx) {
+var btns = card.querySelectorAll(".scale-btn");
 for (var i = 0; i < btns.length; i++) {
 var v = Number(btns[i].dataset.value);
 btns[i].className = "scale-btn " + SCALE[i].cls;
+btns[i].setAttribute("aria-pressed", answers[idx] === v ? "true" : "false");
 if (answers[idx] === v) {
 btns[i].classList.add(v > 0 ? "selected-pos" : v < 0 ? "selected-neg" : "selected-mid");
 }
 }
-$("btn-back").style.visibility = idx === 0 ? "hidden" : "visible";
 }
-function answer(value) {
-if (advancing) return;
-answers[current] = value;
-showQuestion(current);
-advancing = true;
-setTimeout(function () {
-advancing = false;
-if (current < QUESTIONS.length - 1) {
-showQuestion(current + 1);
+function selectAnswer(idx, value) {
+answers[idx] = value;
+var card = $("q-card-" + idx);
+if (card) {
+card.classList.add("answered");
+card.classList.remove("missing");
+markSelected(card, idx);
+}
+updateProgress();
+}
+function renderPage() {
+var list = $("q-list");
+list.innerHTML = "";
+for (var idx = pageStart(); idx < pageEnd(); idx++) {
+(function (idx) {
+var card = el("div", "q-card" + (answers[idx] !== null ? " answered" : ""));
+card.id = "q-card-" + idx;
+var head = el("div", "q-head");
+head.appendChild(el("span", "q-num", "Q" + (idx + 1)));
+head.appendChild(el("p", "q-text", QUESTIONS[idx].text));
+card.appendChild(head);
+var scale = el("div", "scale");
+scale.setAttribute("role", "group");
+scale.setAttribute("aria-label", "Q" + (idx + 1) + "の回答を選んでください");
+SCALE.forEach(function (s) {
+var b = el("button", "scale-btn " + s.cls);
+b.type = "button";
+b.setAttribute("aria-label", "Q" + (idx + 1) + ": " + s.label);
+b.dataset.value = s.value;
+b.addEventListener("click", function () { selectAnswer(idx, s.value);});
+scale.appendChild(b);
+});
+card.appendChild(scale);
+var labels = el("div", "scale-labels");
+labels.appendChild(el("span", "l-pos", "そう思う"));
+labels.appendChild(el("span", "l-neg", "そう思わない"));
+card.appendChild(labels);
+markSelected(card, idx);
+list.appendChild(card);
+})(idx);
+}
+list.classList.remove("swap");
+void list.offsetWidth;
+list.classList.add("swap");
+$("q-range").textContent = (pageStart() + 1) + "〜" + pageEnd() + "問目";
+$("q-page").textContent = "／全" + QUESTIONS.length + "問（" + (page + 1) + "/" + pageCount() + "）";
+$("btn-back").style.visibility = page === 0 ? "hidden" : "visible";
+$("btn-next").textContent = page < pageCount() - 1 ? "次の10問へ →" : "結果を見る";
+updateProgress();
+}
+function goNext() {
+var missing = [];
+for (var i = pageStart(); i < pageEnd(); i++) if (answers[i] === null) missing.push(i);
+if (missing.length) {
+missing.forEach(function (idx) { $("q-card-" + idx).classList.add("missing");});
+toast("未回答の質問が" + missing.length + "問あります");
+$("q-card-" + missing[0]).scrollIntoView({ behavior: "smooth", block: "center"});
+return;
+}
+if (page < pageCount() - 1) {
+page++;
+renderPage();
+window.scrollTo({ top: 0, behavior: "instant"});
+$("quiz-count").focus({ preventScroll: true});
 } else {
 showResult();
 }
-}, 240);
+}
+function goBack() {
+if (page === 0) return;
+page--;
+renderPage();
+window.scrollTo({ top: 0, behavior: "instant"});
+$("quiz-count").focus({ preventScroll: true});
 }
 function startQuiz() {
 answers = new Array(QUESTIONS.length).fill(null);
+page = 0;
 showScreen("quiz");
-showQuestion(0);
+renderPage();
 }
 $("btn-start").addEventListener("click", startQuiz);
 $("btn-retry").addEventListener("click", startQuiz);
 $("btn-quit").addEventListener("click", function () { showScreen("start");});
-$("btn-back").addEventListener("click", function () {
-if (current > 0) showQuestion(current - 1);
-});
+$("btn-back").addEventListener("click", goBack);
+$("btn-next").addEventListener("click", goNext);
 document.addEventListener("keydown", function (e) {
 if ($("screen-quiz").hidden || !$("modal-backdrop").hidden) return;
-var map = { "1": 2, "2": 1, "3": 0, "4": -1, "5": -2};
-if (e.key in map) answer(map[e.key]);
-else if (e.key === "ArrowLeft" && current > 0) showQuestion(current - 1);
+if (e.key === "ArrowLeft") goBack();
 });
 
 /* ================= result ================= */
 var lastResultText = "";
+var lastResult = null;
 function computeResult() {
 var scores = {};
 AXES.forEach(function (a) { scores[a.key] = 0;});
 QUESTIONS.forEach(function (q, i) {
-scores[q.axis] += (answers[i] || 0) * q.dir;
+var v = (answers[i] == null ? 0 : answers[i]);
+q.loads.forEach(function (ld) { scores[ld[0]] += v * ld[1]; });
 });
 var code = "";
 var percents = {};
 AXES.forEach(function (a) {
-var max = 16; /* 8 questions x 2 */
+var max = 30; /* 10 questions x 3 */
 var pctFirst = Math.round((scores[a.key] + max) / (max * 2) * 100);
 percents[a.key] = pctFirst;
 code += scores[a.key] >= 0 ? a.first[0] : a.second[0];
 });
-return { code: code, percents: percents};
+return { code: code, percents: percents, scores: scores };
+}
+function renderCompat(boxId, items) {
+var box = $(boxId);
+box.innerHTML = "";
+items.forEach(function (it) {
+var t = TYPES[it.code];
+var row = el("div", "compat-item");
+row.appendChild(charImg(it.code, ""));
+var body = el("div");
+body.appendChild(el("div", "cname", t.name));
+var small = body.querySelector(".cname");
+small.appendChild(el("small", null, it.code + " / " + t.en));
+body.appendChild(el("div", "creason", it.reason));
+row.appendChild(body);
+box.appendChild(row);
+});
 }
 function showResult() {
 var r = computeResult();
 var t = TYPES[r.code];
 myType = r.code;
+lastResult = r;
 showScreen("result");
 
 var hero = $("result-hero");
 hero.className = "result-hero g-" + t.group;
+var heroImg = $("result-char");
+heroImg.src = charPath(r.code);
+heroImg.alt = t.name + "のキャラクター";
+heroImg.style.display = "";
+heroImg.onerror = function () { this.style.display = "none"; };
 $("result-code").textContent = r.code;
 $("result-name").textContent = t.name;
 $("result-en").textContent = t.en;
 $("result-catch").textContent = t.catch;
 $("result-group").textContent = GROUPS[t.group].label + "（" + GROUPS[t.group].desc.split(" — ")[0] + "）";
+$("result-aruaru").textContent = t.aruaru;
 $("result-desc").textContent = t.desc;
 fillList("result-strengths", t.strengths);
 fillList("result-watch", t.watch);
@@ -1066,13 +1409,74 @@ note.textContent = "※ " + closeAxes.join("、") + " は僅差でした。状�
 note.hidden = true;
 }
 
+/* compatibility */
+var comp = compatLists(r.code);
+renderCompat("compat-good", comp.good);
+renderCompat("compat-bad", comp.bad);
+
+/* checker */
+var sel = $("checker-select");
+sel.innerHTML = "";
+var ph = document.createElement("option");
+ph.value = "";
+ph.textContent = "友達のタイプを選んでください";
+sel.appendChild(ph);
+ORDER.forEach(function (code) {
+var opt = document.createElement("option");
+opt.value = code;
+opt.textContent = code + "「" + TYPES[code].name + "」";
+sel.appendChild(opt);
+});
+$("checker-result").hidden = true;
+
+/* share card */
+var share = $("share-card");
+share.className = "share-card g-" + t.group;
+var shareImg = $("share-char");
+shareImg.src = charPath(r.code);
+shareImg.alt = t.name + "のキャラクター";
+shareImg.style.display = "";
+shareImg.onerror = function () { this.style.display = "none"; };
+$("share-code").textContent = r.code;
+$("share-name").textContent = t.name;
+$("share-aruaru").textContent = t.aruaru;
+var scAxes = $("share-axes");
+scAxes.innerHTML = "";
+summaryParts.forEach(function (s) { scAxes.appendChild(el("span", null, s)); });
+
+var goodNames = comp.good.map(function (it) { return it.code + "「" + TYPES[it.code].name + "」"; }).join("、");
+var badNames = comp.bad.map(function (it) { return it.code + "「" + TYPES[it.code].name + "」"; }).join("、");
 lastResultText =
 "私のタイプは " + r.code + "「" + t.name + "」(" + t.en + ") でした。\n" +
-summaryParts.join(" / ") + "\n" + t.catch;
+summaryParts.join(" / ") + "\n" + t.catch + "\n" +
+"あるある: " + t.aruaru + "\n" +
+"相性の合うタイプ: " + goodNames + "\n" +
+"相性の合わないタイプ: " + badNames;
 
 renderTypeGroups();
 $("result-code").focus({ preventScroll: true});
 }
+
+/* ================= checker ================= */
+$("checker-select").addEventListener("change", function () {
+var friend = this.value;
+var box = $("checker-result");
+if (!friend || !myType) { box.hidden = true; return; }
+var match = 0;
+for (var i = 0; i < 4; i++) if (friend[i] === myType[i]) match++;
+var verdicts = {
+4: ["同じタイプ！", "考え方も進め方もそっくり。分かり合えるけど、弱点も同じかも。"],
+3: ["相性バツグン", "4つの軸のうち3つが同じ。違いがちょうどいい刺激になる関係です。"],
+2: ["なかなか合う", "半分は似ていて、半分は違う。違いを楽しめればいい関係になります。"],
+1: ["ちょっとズレやすい", "大事にしていることが違いやすいタイプ。相手のペースを尊重すると◎。"],
+0: ["真逆のタイプ", "何から何まで真逆。でも、真逆だからこそ補い合えることもあります。"]
+};
+$("checker-verdict").textContent = TYPES[friend].name + "（" + friend + "）とは… " + verdicts[match][0];
+$("checker-text").textContent = verdicts[match][1];
+box.hidden = false;
+});
+
+/* ================= copy ================= */
 $("btn-copy").addEventListener("click", function () {
 function done() { toast("結果をコピーしました");}
 function fallback() {
@@ -1101,7 +1505,6 @@ fallback();
 renderTiles();
 renderAxes();
 renderTypeGroups();
-renderScale();
 </script>
 </body>
 </html>
