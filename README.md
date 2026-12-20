@@ -1,57 +1,37 @@
-# 16タイプ診断
+# 16タイプクラス診断
 
-複数の質問に答えると、16タイプのどれかに診断されるWebアプリです。
-
-32の質問（4軸 × 8問、5段階評価）に答えると、あなたのタイプとその解説、強み、注意点、向いている環境、4軸のバランスが表示されます。16タイプの一覧も見られます。
-
-※本アプリはMBTI公式とは関係のない、オリジナルの診断アプリです。
-
-## 診断の4軸
-
-| 軸 | タイプ |
-| --- | --- |
-| 陽キャ / 隠キャ | Bright (B) / Quiet (Q) |
-| 文系 / 理系 | Arts (A) / Science (S) |
-| 計画的 / 突発的 | Planner (P) / Improviser (I) |
-| 指示出し / 指示受け | Director (D) / Executor (E) |
-
-診断結果は「BAPD」のような4文字のコードと、英語のタイプ名（例: The Festival Director）で表示されます。
+20の質問に答えると、16タイプのうち最も近いものを診断するWebアプリです。4つの軸で診断します。
 
 ## 試してみる
 
-公開ページはこちらです。
-
 https://opencode-lab.github.io/16types-diagnosis/
 
-## ローカルで動かす
+## 診断のしくみ
 
-特別なビルドは不要です。
+- 20問、7段階評価。1つの質問が2つの軸に効きます。
+- 4つの軸
+  - 外向性（E）/ 内向性（I）
+  - 感情型（F）/ 論理型（T）
+  - 判断型（J）/ 知覚型（P）
+  - 挑戦型（C）/ 安定型（S）
+- 結果は4文字のコード（例：EFJC）とタイプ名で表示されます。タイプごとに中高生のキャラクター（制服・部活着）がいます。
 
-```sh
-# そのままブラウザで開く
-open index.html
-```
+## 結果画面
 
-または、簡易サーバーで開くこともできます。
+- タイプの説明、あるある、強み・気をつけたいところ、力を発揮しやすい環境
+- 4つの軸のバランス
+- 相性の合うタイプ3つ・合わないタイプ3つ
+- 友達との相性チェッカー
+- 結果のシェアカード・コピー
 
-```sh
-npx serve .
-```
+## 開発に参加する
 
-## 貢献する
-
-質問文の追加・修正、タイプ説明の改善、デザインの提案など、どなたでも歓迎します。詳しくは [CONTRIBUTING.md](CONTRIBUTING.md) をご覧ください。
+バグ報告や改善案は Issue や Pull Request で受け付けています。詳しくは [CONTRIBUTING.md](CONTRIBUTING.md) をご覧ください。
 
 ## ライセンス
 
-MIT License — [LICENSE](LICENSE) をご覧ください。
+MIT License
 
----
+## 注意
 
-## About (English)
-
-A web app that diagnoses one of 16 personality types from quiz answers. Answer 32 questions (4 axes × 8, 5-point scale) and see your type with an explanation, strengths, watch-outs, suitable environments, and a 4-axis balance.
-
-- Try it: https://opencode-lab.github.io/16types-diagnosis/
-- Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
-- License: MIT
+本アプリはMBTI公式とは関係のない、オリジナルの診断アプリです。
