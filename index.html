@@ -167,7 +167,6 @@ font-weight: 700;
 transition: border-color 0.15s ease, transform 0.15s ease;
 }
 .btn-ghost:hover { border-color: var(--accent); transform: translateY(-2px);}
-.fine-print { color: var(--muted); font-size: 0.82rem; margin-top: 18px;}
 
 .tile-board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;}
 .tile {
@@ -605,17 +604,77 @@ padding: 0;
 background: var(--surface);
 color: var(--ink);
 width: 100%; max-width: 620px; max-height: 88vh;
-overflow-y: auto;
+position: relative;
+overflow: hidden;
+display: flex; flex-direction: column;
 border-radius: 26px 26px 0 0;
-padding: 30px 30px calc(30px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
 animation: sheet 0.25s ease;
 }
 @keyframes sheet { from { transform: translateY(30px); opacity: 0;} to { transform: none; opacity: 1;}}
 @media (min-width: 720px) {
 .modal-backdrop { align-items: center; padding: 24px;}
-.modal { border-radius: 26px; padding-bottom: 30px;}
+.modal { border-radius: 26px;}
+}
+.modal-watermark {
+position: absolute;
+right: 20px; top: 50%;
+transform: translateY(-50%);
+height: min(80%, 580px);
+width: auto;
+max-width: calc(100% - 16px);
+opacity: 0.1;
+pointer-events: none;
+-webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 55%, transparent 98%);
+mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 55%, transparent 98%);
+}
+@media (prefers-color-scheme: dark) {
+.modal-watermark { opacity: 0.12;}
+}
+.modal-scroll {
+position: relative; z-index: 1;
+flex: 1 1 auto; min-height: 0;
+overflow-y: auto;
+overscroll-behavior: contain;
+padding: 30px 62px calc(30px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+scrollbar-width: thin;
+scrollbar-color: var(--line) transparent;
+}
+.modal-scroll::-webkit-scrollbar { width: 10px;}
+.modal-scroll::-webkit-scrollbar-track { background: transparent;}
+.modal-scroll::-webkit-scrollbar-thumb {
+background: var(--line);
+border: 3px solid transparent;
+background-clip: padding-box;
+border-radius: 999px;
+}
+.modal-scroll:focus { outline: none;}
+.modal-scroll.swap { animation: modalin 0.22s ease;}
+@keyframes modalin {
+from { opacity: 0.35;}
+to { opacity: 1;}
+}
+.modal-nav {
+position: absolute; top: 50%;
+transform: translateY(-50%);
+z-index: 3;
+width: 38px; height: 38px; border-radius: 50%;
+border: 1px solid var(--line); background: var(--surface-2);
+color: var(--ink); font-size: 1rem; line-height: 1;
+display: flex; align-items: center; justify-content: center;
+box-shadow: 0 4px 14px rgba(25, 28, 46, 0.14);
+transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.modal-nav:hover { border-color: var(--accent); transform: translateY(-50%) scale(1.07);}
+.modal-nav-prev { left: 10px;}
+.modal-nav-next { right: 14px;}
+.modal .btn-close {
+position: absolute; top: 14px; right: 14px; z-index: 3;
+}
+@media (max-width: 560px) {
+.modal-scroll { padding-left: 54px; padding-right: 54px;}
 }
 .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;}
+.modal-head > div { flex: 1; min-width: 0;}
 #modal-code { font-family: "Sora", sans-serif; font-weight: 800; font-size: 2.4rem; letter-spacing: 0.06em; line-height: 1.1;}
 #modal-name { font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 1.3rem; margin: 2px 0 0;}
 #modal-en { font-family: "Sora", sans-serif; font-weight: 700; color: var(--muted); margin: 0 0 2px;}
@@ -629,12 +688,6 @@ border-radius: 14px;
 padding: 14px 16px;
 margin-top: 16px;
 font-weight: 700;
-}
-.char-modal {
-width: 120px; height: 160px;
-object-fit: cover; object-position: top center;
-border-radius: 14px; display: block; margin: 0 auto 14px;
-background: var(--surface-2);
 }
 .btn-close {
 flex: none; width: 40px; height: 40px; border-radius: 50%;
@@ -693,7 +746,7 @@ html { scroll-behavior: auto;}
 <div id="screen-start">
 <div class="hero">
 <div>
-<span class="badge">20の質問でわかるクラス診断</span>
+<span class="badge">中高生のための16タイプ診断</span>
 <h1>あなたのタイプは、<br /><span class="hl">16のうち</span>どれ？</h1>
 <p class="lead">
 <strong>外向性／内向性</strong>、<strong>感情型／論理型</strong>、<strong>判断型／知覚型</strong>、<strong>挑戦型／安定型</strong>。
@@ -703,9 +756,6 @@ html { scroll-behavior: auto;}
 <span>全20問（10問×2ページ）</span><span>約2分</span><span>登録不要</span>
 </div>
 <button class="btn-primary" id="btn-start" type="button">診断をはじめる</button>
-<p class="fine-print">
-※ 本診断はエンターテインメント目的のオリジナル診断です。結果は自己理解のヒントとしてお楽しみください。
-</p>
 </div>
 <div>
 <div class="tile-board" id="tile-board" aria-label="16タイプ一覧"></div>
@@ -829,21 +879,21 @@ html { scroll-behavior: auto;}
 </section>
 
 <footer id="page-footer">
-<p>16タイプクラス診断 — 結果は自己理解のヒントとしてお楽しみください。</p>
+<p>16タイプクラス診断</p>
 </footer>
 </main>
 
 <div class="modal-backdrop" id="modal-backdrop" hidden>
 <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-code">
+<img class="modal-watermark" id="modal-watermark" alt="" aria-hidden="true" />
+<div class="modal-scroll" id="modal-scroll" tabindex="-1">
 <div class="modal-head">
 <div>
-<img class="char-modal" id="modal-char" alt="" />
 <div class="code" id="modal-code"></div>
 <p class="tname" id="modal-name"></p>
 <p id="modal-en"></p>
 <p class="catch" id="modal-catch"></p>
 </div>
-<button class="btn-close" id="btn-modal-close" type="button" aria-label="閉じる">✕</button>
 </div>
 <p id="modal-desc"></p>
 <div class="modal-aruaru" id="modal-aruaru"></div>
@@ -853,6 +903,10 @@ html { scroll-behavior: auto;}
 <ul id="modal-watch"></ul>
 <h4>力を発揮しやすい環境</h4>
 <p id="modal-env"></p>
+</div>
+<button class="modal-nav modal-nav-prev" id="btn-modal-prev" type="button" aria-label="前のタイプへ">←</button>
+<button class="modal-nav modal-nav-next" id="btn-modal-next" type="button" aria-label="次のタイプへ">→</button>
+<button class="btn-close" id="btn-modal-close" type="button" aria-label="閉じる">✕</button>
 </div>
 </div>
 
@@ -1145,17 +1199,16 @@ var ul = $(id);
 ul.innerHTML = "";
 items.forEach(function (s) { ul.appendChild(el("li", null, s));});
 }
-function openModal(code) {
+var modalIndex = 0;
+function fillModal(code) {
 var t = TYPES[code];
-lastFocus = document.activeElement;
 var codeEl = $("modal-code");
 codeEl.textContent = code;
 codeEl.style.color = "var(--" + t.group + ")";
-var img = $("modal-char");
-img.src = charPath(code);
-img.alt = t.name + "のキャラクター";
-img.style.display = "";
-img.onerror = function () { this.style.display = "none"; };
+var wm = $("modal-watermark");
+wm.src = charPath(code);
+wm.style.display = "";
+wm.onerror = function () { this.style.display = "none"; };
 $("modal-name").textContent = t.name;
 $("modal-en").textContent = t.en;
 $("modal-catch").textContent = t.catch + "（" + GROUPS[t.group].label + "）";
@@ -1164,19 +1217,44 @@ $("modal-aruaru").textContent = "あるある: " + t.aruaru;
 fillList("modal-strengths", t.strengths);
 fillList("modal-watch", t.watch);
 $("modal-env").textContent = t.env;
+var prevCode = ORDER[(modalIndex - 1 + ORDER.length) % ORDER.length];
+var nextCode = ORDER[(modalIndex + 1) % ORDER.length];
+$("btn-modal-prev").setAttribute("aria-label", "前のタイプ " + prevCode + " " + TYPES[prevCode].name + "へ");
+$("btn-modal-next").setAttribute("aria-label", "次のタイプ " + nextCode + " " + TYPES[nextCode].name + "へ");
+var scroller = $("modal-scroll");
+scroller.scrollTop = 0;
+scroller.classList.remove("swap");
+void scroller.offsetWidth;
+scroller.classList.add("swap");
+}
+function openModal(code) {
+lastFocus = document.activeElement;
+modalIndex = ORDER.indexOf(code);
+fillModal(code);
 $("modal-backdrop").hidden = false;
-$("btn-modal-close").focus();
+document.body.style.overflow = "hidden";
+$("modal-scroll").focus({ preventScroll: true});
+}
+function stepModal(dir) {
+modalIndex = (modalIndex + dir + ORDER.length) % ORDER.length;
+fillModal(ORDER[modalIndex]);
 }
 function closeModal() {
 $("modal-backdrop").hidden = true;
+document.body.style.overflow = "";
 if (lastFocus && lastFocus.focus) lastFocus.focus();
 }
 $("btn-modal-close").addEventListener("click", closeModal);
+$("btn-modal-prev").addEventListener("click", function () { stepModal(-1);});
+$("btn-modal-next").addEventListener("click", function () { stepModal(1);});
 $("modal-backdrop").addEventListener("click", function (e) {
 if (e.target === this) closeModal();
 });
 document.addEventListener("keydown", function (e) {
-if (e.key === "Escape" && !$("modal-backdrop").hidden) closeModal();
+if ($("modal-backdrop").hidden) return;
+if (e.key === "Escape") closeModal();
+else if (e.key === "ArrowLeft") { e.preventDefault(); stepModal(-1);}
+else if (e.key === "ArrowRight") { e.preventDefault(); stepModal(1);}
 });
 
 /* ================= quiz =================
